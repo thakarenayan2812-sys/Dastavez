@@ -1,0 +1,117 @@
+{
+ "credit": "Contains modified Copernicus Sentinel data 2024, 2025, processed by Microsoft Planetary Computer",
+ "source": "https://planetarycomputer.microsoft.com",
+ "note": "Grey value g (0-255): crop NDVI = g/255*1.2-0.2; radar dB = g/255*26-26; burn NBR = g/255*1.4-0.6; cloud class = round(g/255*11).",
+ "scenes": {
+  "village": {
+   "title": {
+    "en": "Sample village",
+    "mr": "नमुना गाव",
+    "hi": "नमूना गाँव"
+   },
+   "place": {
+    "en": "River bend, Solapur district (synthetic parcels)",
+    "mr": "नदीचे वळण, सोलापूर जिल्हा (काल्पनिक शेते)",
+    "hi": "नदी का मोड़, सोलापुर ज़िला (काल्पनिक खेत)"
+   },
+   "bbox": [
+    75.712,
+    17.7345,
+    75.736,
+    17.7475
+   ],
+   "size": [
+    1290,
+    734
+   ],
+   "kind": "flood",
+   "disaster_date": "2025-09-30",
+   "flood_from": "2025-09-18",
+   "radar_before": "2025-09-06",
+   "radar_after": "2025-09-30",
+   "crop_before": "2025-09-07",
+   "crop_after": "2025-10-12",
+   "land": true
+  },
+  "punjab": {
+   "title": {
+    "en": "Punjab flood, 2025",
+    "mr": "पंजाब पूर, 2025",
+    "hi": "पंजाब बाढ़, 2025"
+   },
+   "place": {
+    "en": "Farmland near the Beas river, Punjab",
+    "mr": "बियास नदीजवळील शेती, पंजाब",
+    "hi": "ब्यास नदी के पास की खेती, पंजाब"
+   },
+   "bbox": [
+    75.045,
+    31.1507,
+    75.105,
+    31.18
+   ],
+   "size": [
+    1290,
+    734
+   ],
+   "kind": "flood",
+   "disaster_date": "2025-09-08",
+   "radar_before": "2025-08-03",
+   "radar_after": "2025-09-08",
+   "crop_before": "2025-07-25",
+   "crop_after": "2025-09-23"
+  },
+  "district": {
+   "title": {
+    "en": "Large area for the speed test",
+    "mr": "वेग चाचणीसाठी मोठा भाग",
+    "hi": "गति जाँच के लिए बड़ा इलाका"
+   },
+   "place": {
+    "en": "Beas and Sutlej rivers, Punjab",
+    "mr": "बियास आणि सतलज नद्या, पंजाब",
+    "hi": "ब्यास और सतलुज नदियाँ, पंजाब"
+   },
+   "bbox": [
+    75.0,
+    31.08,
+    75.24,
+    31.198
+   ],
+   "size": [
+    1290,
+    734
+   ],
+   "kind": "flood",
+   "disaster_date": "2025-09-08",
+   "radar_before": "2025-08-03",
+   "radar_after": "2025-09-08"
+  },
+  "fire": {
+   "title": {
+    "en": "Farm fires, November 2025",
+    "mr": "शेतातील आग, नोव्हेंबर 2025",
+    "hi": "खेतों की आग, नवंबर 2025"
+   },
+   "place": {
+    "en": "Farmland in Punjab",
+    "mr": "पंजाबमधील शेती",
+    "hi": "पंजाब की खेती"
+   },
+   "bbox": [
+    75.06,
+    31.062,
+    75.12,
+    31.0913
+   ],
+   "size": [
+    1290,
+    734
+   ],
+   "kind": "fire",
+   "disaster_date": "2025-11-12",
+   "burn_before": "2025-10-28",
+   "burn_after": "2025-11-12"
+  }
+ }
+}

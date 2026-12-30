@@ -1,0 +1,804 @@
+/* The public website. Colours, type, buttons and the bar are the app's own (styles.css, look.css, motion.css).
+   Only transform and opacity move. Scenes over a satellite picture are dark in both themes. */
+.site {
+  isolation: isolate;
+  --night: #0f313b;
+}
+.site > main {
+  overflow-x: clip; /* what comes in from the side makes no room for itself */
+}
+.site > main:focus,
+.s-flood:focus {
+  outline: none;
+}
+.site h2 {
+  font-size: clamp(1.75rem, 1.1rem + 2.3vw, 3rem);
+  line-height: 1.16;
+}
+
+/* the one lime button and its two choices */
+.login-menu {
+  position: relative;
+  display: inline-block;
+}
+.wait-me {
+  visibility: hidden;
+}
+.login-menu .btn svg:last-child {
+  margin-left: -0.15rem;
+  transition: transform 0.35s var(--ease);
+}
+.login-menu .btn[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+.login-pick {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 290px;
+  max-width: calc(100vw - 1.4rem);
+  padding: 6px;
+  display: grid;
+  gap: 2px;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--lift);
+  animation: site-pick 0.26s var(--ease) both;
+  --ring: var(--mid);
+}
+.login-pick.up {
+  right: auto;
+  left: 0;
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+@keyframes site-pick {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+.login-pick a {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 60px;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  color: var(--deep);
+  text-align: left;
+  text-decoration: none;
+}
+.login-pick a svg {
+  flex: none;
+}
+.login-pick b,
+.login-pick small {
+  display: block;
+  line-height: 1.3;
+}
+.login-pick small {
+  color: var(--soft);
+  font-size: 0.93rem;
+}
+
+/* scene 1 is in siteHero.css */
+.btn.on-water {
+  color: #f5fafa;
+  background-color: rgb(9 30 37 / 0.55);
+  box-shadow: inset 0 0 0 1.5px #a9c5cb;
+}
+.s-flood-stage > img,
+.s-flood-stage > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.s-flood-stage > img {
+  object-fit: cover;
+}
+
+/* scene 2 */
+.s-flood {
+  background: var(--night);
+  color: #fff;
+  --ring: var(--neon);
+}
+.s-flood-track {
+  height: 430vh;
+}
+.s-flood-stage,
+.s-ask-stage,
+.s-ending-stage {
+  position: sticky;
+  top: var(--top);
+  height: calc(100svh - var(--top));
+  overflow: hidden;
+}
+.s-flood-stage::after {
+  content: '';
+  position: absolute;
+  inset: 22% 0 0;
+  background: linear-gradient(transparent, rgb(9 30 37 / 0.9) 50%);
+  pointer-events: none;
+}
+.s-flood-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0.05rem 0.55rem;
+  border-radius: 6px;
+  background: rgb(9 30 37 / 0.82);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.s-flood-words {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  padding: 0 clamp(1.1rem, 6vw, 6.5rem) clamp(1rem, 3.5vh, 2.2rem);
+}
+.s-flood h2 {
+  color: #f5fafa;
+}
+.s-flood h2 span {
+  display: block;
+}
+.s-later {
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+.s-later.on {
+  opacity: 1;
+}
+.s-flood-now {
+  display: grid;
+  align-items: end;
+  margin: 0.4rem 0 0.8rem;
+  min-height: 4.6rem;
+}
+.s-flood-now p {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  opacity: 0;
+  color: #dcecef;
+  transition: opacity 0.3s;
+}
+.s-flood-now p.on {
+  opacity: 1;
+}
+.s-flood b {
+  font: 400 clamp(3.4rem, min(11vw, 23svh), 11rem) / 0.86 var(--head);
+  color: #fff;
+}
+.s-flood strong {
+  font: 400 1.7rem/1.2 var(--head);
+  color: #fff;
+}
+.s-flood-line {
+  position: relative;
+  height: 50px;
+}
+.s-flood-line::before,
+.s-flood-line > i {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8px;
+  height: 3px;
+  border-radius: 2px;
+  background: #587f8a;
+}
+.s-flood-line > i {
+  background: var(--neon);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.s-flood-dates li {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+.s-flood-dates li:first-child {
+  transform: none;
+}
+.s-flood-dates li:last-child {
+  transform: translateX(-100%);
+}
+.s-flood-dates button {
+  position: relative;
+  min-height: 48px;
+  min-width: 60px;
+  padding: 20px 0 0;
+  color: #dcecef;
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: center;
+}
+.s-flood-dates li:first-child button {
+  text-align: left;
+}
+.s-flood-dates li:last-child button {
+  text-align: right;
+}
+.s-flood-dates button::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: calc(50% - 6.5px);
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #587f8a;
+}
+.s-flood-dates li:first-child button::before {
+  left: 0;
+}
+.s-flood-dates li:last-child button::before {
+  left: auto;
+  right: 0;
+}
+.s-flood-dates button.on::before {
+  background: var(--neon);
+}
+.s-flood-dates button[aria-current] {
+  color: #fff;
+}
+.site-note {
+  padding: 0.7rem clamp(1.1rem, 6vw, 6.5rem) 1.1rem;
+  color: #c3dce1;
+  background: #091e25;
+  font-size: 0.93rem;
+}
+.s-flood-still {
+  padding: 3rem clamp(1.1rem, 6vw, 6.5rem) 2.4rem;
+}
+.s-flood-still ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 1.6rem 1.2rem;
+  margin-top: 1.8rem;
+}
+.s-flood-still li > div {
+  position: relative;
+}
+.s-flood-still img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.s-flood-still img + img {
+  position: absolute;
+  inset: 0;
+}
+.s-flood-still h3 {
+  margin-top: 0.6rem;
+  color: #dcecef;
+}
+.s-flood-still p {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.s-flood-still b {
+  font-size: 2.4rem;
+}
+
+/* scene 4 */
+.s-ask-track {
+  height: 480vh;
+}
+.s-ask-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding: 1rem clamp(1.1rem, 6vw, 6.5rem);
+}
+.s-qfield {
+  position: relative;
+  justify-self: end;
+  width: min(100%, calc(100svh - var(--top) - 4rem));
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--night);
+}
+.s-qfield img,
+.s-qfield > svg,
+.s-half {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.s-qfield > img,
+.s-half,
+.s-near,
+.s-shot,
+.s-slips {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.s-qfield > img.on,
+.s-half.on,
+.s-near.on,
+.s-shot.on,
+.s-slips.on {
+  opacity: 1;
+}
+.s-qfield > img.s-wet.on {
+  opacity: 0.62;
+}
+.s-half .s-left {
+  clip-path: inset(0 47.5% 0 0);
+}
+.s-half::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 52.5%;
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+}
+.s-half b {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 0.1rem 0.6rem;
+  border-radius: 6px;
+  background: rgb(9 30 37 / 0.82);
+  color: #fff;
+}
+.s-half b + b {
+  left: auto;
+  right: 12px;
+}
+.s-qfield polygon {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+.s-qfield polygon.s-under {
+  stroke: rgb(9 30 37 / 0.6);
+  stroke-width: 1.9;
+}
+.s-near {
+  fill: rgb(245 250 250 / 0.2);
+  stroke: #fff;
+  stroke-width: 0.4;
+  stroke-dasharray: 1.4 1.2;
+}
+.s-shot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 -21px;
+  border-radius: 50%;
+  background: #fff;
+  color: #123f4b;
+  box-shadow: 0 0 0 4px rgb(9 30 37 / 0.55);
+}
+.s-slips {
+  position: absolute;
+  inset: auto 12px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.s-slips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 6px;
+  background: #f5fafa;
+  color: #12282f;
+  font-weight: 700;
+}
+.s-slips .s-none {
+  background: rgb(9 30 37 / 0.85);
+  color: #fff;
+  outline: 1.5px dashed #a9c5cb;
+  outline-offset: -1.5px;
+}
+.s-ask-side {
+  max-width: 35rem;
+}
+.s-ask header p {
+  margin-top: 0.4rem;
+  color: var(--soft);
+  font-size: 0.98rem;
+}
+.s-ask-side h2 {
+  font-size: clamp(1.6rem, 1rem + 1.6vw, 2.2rem);
+}
+.s-ask-side ol {
+  margin: 0.9rem 0 1rem;
+  border-top: 1px solid var(--line);
+}
+.s-ask-side li {
+  border-bottom: 1px solid var(--line);
+}
+.s-ask-side li button {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.3rem 0.4rem;
+  text-align: left;
+  color: var(--soft);
+  font-weight: 600;
+}
+.s-ask-side li i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--edge-2);
+  font-style: normal;
+}
+.s-ask-side li.s-now button {
+  color: var(--deep);
+}
+.s-ask-side li.s-now i {
+  background: var(--bar);
+  box-shadow: none;
+  color: #fff;
+}
+.s-ask-side li .status {
+  margin-left: auto;
+}
+.s-answer {
+  min-height: 15.6rem;
+  padding: 1.1rem 1.3rem 0.8rem;
+  border-radius: 12px;
+  background: var(--white);
+}
+.s-ask-stage .s-answer > :is(h3, p) {
+  animation: up 0.45s var(--ease) both;
+}
+.s-answer h3 {
+  font-size: 1.3rem;
+}
+.s-answer p {
+  margin: 0.4rem 0 0.9rem;
+  max-width: 48ch;
+}
+.s-answer .s-qbig {
+  font: 400 clamp(1.25rem, 1rem + 0.9vw, 1.6rem) / 1.3 var(--head);
+  color: var(--deep);
+}
+.s-ask-stage .s-answer .stamp {
+  animation-delay: 0.35s;
+}
+.s-answer .stamp {
+  width: max-content;
+}
+.s-ask-still {
+  padding: 3rem clamp(1.1rem, 6vw, 6.5rem);
+}
+.s-ask-still > ol {
+  display: grid;
+  gap: 2rem;
+  margin: 1.8rem 0;
+}
+.s-ask-still li {
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: center;
+}
+.s-ask-still .s-answer {
+  min-height: 0;
+}
+
+/* someone who looks closely, beside the questions */
+@media (min-width: 1361px) {
+  .s-ask-stage {
+    padding-right: 17vw;
+    gap: 3.4vw;
+  }
+}
+.s-ask-who {
+  position: absolute !important;
+  right: 0.6vw;
+  bottom: -5svh;
+  height: min(46svh, 24vw);
+}
+.s-ask-side {
+  position: relative;
+  z-index: 1;
+}
+
+/* scene 10: everyone comes to the bank */
+.s-crowd {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.s-crowd > .fig {
+  position: absolute;
+  bottom: 3.5svh;
+}
+.s-crowd > svg {
+  position: absolute;
+  inset: auto 0 -1px;
+  width: 100%;
+  height: 11svh;
+  fill: #123f4b;
+}
+.s-crowd > :is(.s-crowd-3, .s-crowd-7, .s-crowd-8) {
+  bottom: 1svh;
+}
+.s-ending-stage > :not(.s-crowd) {
+  position: relative;
+  z-index: 1;
+}
+.s-ending {
+  height: 230vh;
+  background: var(--night);
+  color: #fff;
+  --ring: var(--neon);
+}
+.s-ending-stage {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  padding: clamp(1.4rem, 5vh, 3rem) 0 clamp(1rem, 4vh, 2.2rem);
+}
+.s-ending h2 {
+  color: #f5fafa;
+  text-align: center;
+  padding: 0 1.1rem;
+}
+.s-print {
+  position: relative;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+.s-print canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.s-print .login-pick {
+  right: auto;
+  left: 50%;
+  margin-left: -145px;
+}
+.s-print > :not(canvas) {
+  z-index: 1;
+}
+.s-ending-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border-radius: 8px;
+  color: #dcecef;
+  font-weight: 600;
+}
+
+/* footer */
+.site-foot {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem 2rem;
+  align-items: center;
+  padding: 1.6rem clamp(1.1rem, 6vw, 6.5rem);
+  background: var(--paper);
+}
+.site-foot p {
+  margin-top: 0.3rem;
+  color: var(--soft);
+}
+.site-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.4rem;
+}
+.site-foot nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-weight: 600;
+}
+.site-foot small {
+  grid-column: 1 / -1;
+  color: var(--soft);
+  font-size: 0.88rem;
+}
+
+/* the way to the login (dive.js) */
+.site-dive {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+  background: #102f39;
+}
+.site-dive > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 46% 50%;
+}
+.site-dive path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.4;
+}
+.site-dive path:first-child {
+  stroke: var(--neon);
+  stroke-width: 2.6;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1) {
+  .s-flood-stage::after {
+    background: linear-gradient(transparent, rgb(9 30 37 / 0.8) 26%, rgb(9 30 37 / 0.92) 50%);
+  }
+  .s-flood-track {
+    height: 330vh;
+  }
+  .s-ask-track {
+    height: 380vh;
+  }
+  .s-ending {
+    height: 160vh;
+  }
+  .s-ask-stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.7rem;
+    padding: 0.7rem 1.1rem;
+  }
+  .s-qfield {
+    justify-self: center;
+    align-self: center;
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+  }
+  .s-ask-side {
+    max-width: none;
+    width: 100%;
+  }
+  .s-ask-side h2 {
+    font-size: 1.45rem;
+  }
+  .s-ask-side header p {
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+  /* the four questions become four numbers in one row, the question itself stands below */
+  .s-ask-side ol {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 0.3rem 0 0.5rem;
+    border: 0;
+    gap: 6px;
+  }
+  .s-ask-side li {
+    border: 0;
+  }
+  .s-ask-side li button {
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0;
+  }
+  .s-ask-side li button > span:not(.status) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .s-ask-side li .status {
+    margin: 0;
+    font-size: 0;
+  }
+  .s-answer {
+    padding: 0.7rem 1rem 0.4rem;
+    min-height: 13.8rem;
+  }
+  .s-answer h3 {
+    font-size: 1.15rem;
+  }
+  .s-answer p {
+    line-height: 1.4;
+    margin: 0.2rem 0 0.5rem;
+  }
+  .s-answer .stamp {
+    font-size: 1.35rem;
+  }
+  .s-ask-still li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .s-ask-still .s-qfield {
+    width: 100%;
+    height: auto;
+  }
+  .s-ask-who {
+    display: none;
+  }
+  .s-crowd > .fig {
+    height: auto !important;
+    width: 24vw;
+    bottom: 8.5svh !important;
+  }
+  .s-crowd > svg {
+    height: 15svh;
+  }
+  .s-crowd > :is(.s-crowd-3, .s-crowd-6, .s-crowd-7, .s-crowd-8) {
+    display: none;
+  }
+  .s-crowd > .s-crowd-1 {
+    left: 10vw !important;
+  }
+  .s-crowd > .s-crowd-2 {
+    left: 31vw !important;
+    width: 17vw;
+  }
+  .s-crowd > .s-crowd-5 {
+    right: 2vw !important;
+    width: 32vw;
+  }
+  .site-foot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 761px) and (max-width: 1360px) {
+  .s-ask-who {
+    display: none;
+  }
+}
+/* a low window: the four questions and the answer still fit */
+@media (max-height: 700px) and (min-width: 761px) and (min-aspect-ratio: 1) {
+  .s-ask-side h2 {
+    font-size: 1.6rem;
+  }
+  .s-ask-side ol {
+    margin: 0.4rem 0 0.6rem;
+  }
+  .s-ask-side li button {
+    min-height: 44px;
+    padding-block: 0;
+  }
+  .s-answer {
+    min-height: 13rem;
+    padding-block: 0.7rem 0.3rem;
+  }
+  .s-answer p {
+    margin-bottom: 0.4rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s-ending {
+    height: auto;
+  }
+  .s-ending-stage {
+    position: relative;
+    top: 0;
+  }
+}

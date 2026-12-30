@@ -1,0 +1,244 @@
+/* Business case. The rest of its look is in pages.css and siteMore.css. */
+.s-say {
+  max-width: 30ch;
+  margin-top: 0.9rem;
+  color: var(--deep);
+  font: 400 clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem) / 1.28 var(--head);
+}
+.s-business .s-two {
+  margin-top: 2.2rem;
+}
+.s-business h3 {
+  color: var(--deep);
+}
+.s-business .s-two h3 + p,
+.s-business .s-two h3 + ul {
+  margin-top: 0.4rem;
+}
+.s-business .s-two :is(p, ul) + h3 {
+  margin-top: 1.6rem;
+}
+.s-gets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+.s-gets li {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background: var(--tint);
+  color: var(--deep);
+  font-weight: 700;
+}
+
+/* the market: three contour lines, one inside the other */
+.s-market {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.6rem clamp(1.4rem, 5vw, 4.6rem);
+  margin: 1.2rem 0 1.8rem;
+}
+.s-rings > div {
+  position: relative;
+  max-width: 35rem;
+  margin: 0 auto;
+}
+.s-rings svg {
+  display: block;
+  width: 100%;
+}
+.s-rings path {
+  fill: none;
+  stroke: var(--mid);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.s-rings .s-ring-tam {
+  fill: var(--white);
+}
+.s-rings .s-ring-sam {
+  fill: var(--tint);
+}
+.s-rings .s-ring-som {
+  fill: var(--bar);
+  stroke: var(--bar);
+}
+.s-rings .s-between {
+  stroke: var(--edge);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+.s-drawn path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.5s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.s-drawn .s-ring-sam {
+  transition-delay: 0.35s;
+}
+.s-drawn .s-ring-som {
+  transition-delay: 0.7s;
+}
+.s-drawn .s-between {
+  transition-delay: 0.9s;
+}
+.s-rings dl > div {
+  position: absolute;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  padding: 0 0.7rem;
+  border-radius: 8px;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.s-rings dt {
+  color: var(--soft);
+  font-weight: 700;
+}
+.s-rings dd {
+  display: grid;
+  color: var(--ink);
+}
+.s-rings dd > b {
+  color: var(--deep);
+  font: 400 clamp(1.15rem, 0.8rem + 1.2vw, 1.75rem) / 1.15 var(--head);
+}
+/* a solid box, so the words never lie on the lines */
+.s-rings .s-on-tam {
+  top: 13.5%;
+  background: var(--white);
+}
+.s-rings .s-on-sam {
+  top: 35.5%;
+  background: var(--tint);
+}
+.s-rings .s-on-som {
+  top: 70.5%;
+}
+.s-rings .s-on-som :is(dt, dd, b) {
+  color: var(--on-bar);
+}
+.s-rings figcaption {
+  margin-top: 0.5rem;
+  color: var(--soft);
+  text-align: center;
+}
+.s-try-price label {
+  display: block;
+  margin-top: 0.7rem;
+  font-weight: 600;
+}
+.s-try-price output {
+  display: block;
+  color: var(--deep);
+  font: 400 clamp(2rem, 1.4rem + 2vw, 3rem) / 1.2 var(--head);
+}
+.s-try-price input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  accent-color: var(--fill);
+  cursor: pointer;
+}
+.s-ends {
+  display: flex;
+  justify-content: space-between;
+  color: var(--soft);
+}
+.s-try-price .btn {
+  margin-top: 1rem;
+}
+
+/* districts of each state */
+.s-states {
+  margin-top: 0.7rem;
+}
+.s-states > div {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.24rem 0;
+}
+.s-states dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.6rem;
+  align-items: center;
+  gap: 0.6rem;
+}
+.s-states dd > b {
+  grid-column: 2;
+  color: var(--deep);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.s-states i {
+  height: 14px;
+  border-radius: 0 4px 4px 0;
+  background: var(--fill);
+  transform-origin: 0 50%;
+}
+.s-states .s-sum {
+  margin-top: 0.3rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--deep);
+  font-weight: 700;
+}
+.s-sources {
+  margin-top: 0.9rem;
+  padding-left: 1.4rem;
+  list-style: decimal;
+}
+.s-sources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  color: var(--deep);
+  font-weight: 600;
+}
+.s-sources svg {
+  flex: none;
+}
+@media (max-width: 860px) {
+  .s-market {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 620px) {
+  /* little room between the rings: smaller words, and no fine lines behind them */
+  .s-rings :is(dt, dd > span) {
+    font-size: 0.8rem;
+    line-height: 1.15;
+  }
+  .s-rings dd > b {
+    font-size: 1.08rem;
+  }
+  .s-rings .s-between {
+    display: none;
+  }
+  .s-rings :is(.s-on-tam, .s-on-sam) {
+    background: none;
+  }
+  .s-rings .s-on-tam {
+    top: 14.2%;
+  }
+  .s-rings .s-on-sam {
+    top: 36.5%;
+  }
+  .s-states > div {
+    grid-template-columns: 8.4rem minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s-rings path {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+}

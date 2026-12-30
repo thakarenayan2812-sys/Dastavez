@@ -1,0 +1,829 @@
+/* Scenes 3, 5, 6, 7 and 8 of the public Home page. Only transform and opacity move. */
+.site :is(.s-one, .s-lens, .s-ten, .s-break, .s-speak) h2 span {
+  display: block;
+  text-wrap: balance;
+}
+
+/* scene 3: everything into one file */
+.s-one {
+  height: 300vh;
+}
+.s-one-stage {
+  position: sticky;
+  top: var(--top);
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  height: calc(100svh - var(--top));
+  padding: 1rem clamp(1.1rem, 6vw, 6.5rem);
+  overflow: hidden;
+}
+.s-one-words {
+  position: relative;
+  z-index: 1;
+}
+.s-one-words p {
+  max-width: 34ch;
+  margin: 1.1rem 0 0.9rem;
+  font-size: 1.15rem;
+}
+.s-one-words > small {
+  display: block;
+  max-width: 44ch;
+}
+.s-one-file {
+  position: relative;
+  justify-self: center;
+  align-self: start;
+  margin-top: clamp(0.6rem, 3svh, 2.4rem);
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 14px;
+  width: min(100%, 36rem, (100svh - var(--top)) * 0.72);
+  padding: 4rem 1.4rem 1.4rem;
+}
+/* she catches the pieces and holds the finished file up */
+.s-one-girl {
+  position: absolute !important;
+  top: calc(100% - 7%);
+  left: -9%;
+  width: 118%;
+}
+.s-sheet {
+  position: absolute;
+  inset: 0;
+  padding: 1.2rem 1.5rem;
+  border-radius: 8px;
+  background: var(--white);
+  clip-path: polygon(0 0, calc(100% - 54px) 0, 100% 54px, 100% 100%, 0 100%);
+}
+.s-sheet::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 54px;
+  height: 54px;
+  border-bottom-left-radius: 9px;
+  background: linear-gradient(45deg, var(--neon) 50%, transparent 50%);
+}
+.s-sheet p {
+  color: var(--soft);
+  font-weight: 600;
+}
+.s-sheet b {
+  margin-right: 0.5rem;
+  color: var(--deep);
+  font: 400 1.6rem/1.2 var(--head);
+}
+.s-piece {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--raise);
+  box-shadow: 0 0 0 1px var(--line);
+  will-change: transform;
+}
+.s-piece > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.s-square > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.s-square {
+  aspect-ratio: 1;
+}
+.s-square polygon {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.4;
+}
+.s-one-file > ul {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+}
+.s-paper {
+  align-self: center;
+}
+.s-paper > img {
+  height: auto;
+}
+.s-one h2 {
+  text-wrap: wrap;
+}
+.s-slip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  color: var(--ok-t);
+}
+.s-slip svg {
+  flex: none;
+}
+.s-slip span {
+  color: var(--deep);
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.25;
+}
+.s-slip small {
+  display: block;
+  font-weight: 400;
+}
+
+/* scene 5: the radar lens */
+.s-lens {
+  background: var(--night);
+  color: #fff;
+  --ring: var(--neon);
+}
+.s-lens-track {
+  height: 260vh;
+}
+.s-lens-stage {
+  position: sticky;
+  top: var(--top);
+  height: calc(100svh - var(--top));
+  min-height: 460px;
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+}
+.s-lens-stage:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: -4px;
+}
+.s-lens-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.s-lens-round {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: clamp(210px, min(29vw, 58svh), 440px);
+  aspect-ratio: 1;
+  touch-action: none;
+  will-change: transform;
+}
+.s-lens-glass {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.s-lens-in {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.s-lens-round img + img {
+  opacity: 0.6;
+}
+/* the ring and the handle of the glass, the same as in the drawings */
+.s-lens-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 clamp(9px, 1vw, 15px) #dd7f45,
+    inset 0 0 0 calc(clamp(9px, 1vw, 15px) + 2px) rgb(9 30 37 / 0.35);
+}
+.s-lens-round > i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 62%;
+  height: clamp(18px, 2vw, 30px);
+  margin-top: calc(clamp(18px, 2vw, 30px) / -2);
+  border-radius: 0 8px 8px 0;
+  background: #dd7f45;
+  transform-origin: 0 50%;
+  transform: rotate(47deg) translateX(78%);
+}
+
+.s-lens-words {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  padding: 7rem clamp(1.1rem, 6vw, 6.5rem) clamp(1.2rem, 4vh, 2.4rem);
+  background: linear-gradient(transparent, rgb(9 30 37 / 0.88) 58%);
+  pointer-events: none;
+}
+.s-lens h2 {
+  color: #f5fafa;
+}
+.s-lens-words p {
+  min-height: 1.7em;
+  margin-top: 0.6rem;
+  color: #dcecef;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+/* scene 6: ten minutes */
+.s-ten-track {
+  height: 360vh;
+}
+.s-ten-stage {
+  position: sticky;
+  top: var(--top);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1.5rem, 6vw, 6rem);
+  height: calc(100svh - var(--top));
+  padding: 1rem clamp(1.1rem, 9vw, 10rem) 1rem clamp(1.1rem, 6vw, 6.5rem);
+  overflow: hidden;
+}
+.s-clock {
+  display: flex;
+  margin-bottom: 0.5rem;
+  color: var(--mid);
+  font: 400 clamp(3.4rem, 2rem + 6vw, 7rem) / 1 var(--head);
+}
+.s-clock span {
+  width: 0.62em;
+  text-align: center;
+}
+.s-clock .s-colon {
+  width: 0.34em;
+}
+.s-ten-words {
+  position: relative;
+  z-index: 1;
+  max-width: min(44rem, 48vw);
+}
+.s-ten h2 {
+  font-size: clamp(1.6rem, 1rem + 1.8vw, 2.5rem);
+}
+.s-ten dl {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1.4rem 0 1rem;
+}
+.s-ten dt {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--deep);
+  font-weight: 700;
+}
+.s-ten dd {
+  padding-left: calc(20px + 0.55rem);
+}
+/* two of the people who answer, beside the phone */
+.s-ten-scene {
+  position: relative;
+}
+.s-ten-scene > .s-phone {
+  position: relative;
+  z-index: 1;
+}
+.s-ten-scene > .fig {
+  position: absolute;
+  bottom: -1.5svh;
+}
+.s-ten-aunty {
+  right: calc(100% - 0.6vw);
+  height: min(64svh, 29vw);
+}
+.s-ten-girl {
+  left: calc(100% - 2.6vw);
+  height: min(46svh, 22vw);
+}
+.s-ten-note {
+  max-width: 52ch;
+  color: var(--soft);
+}
+.s-phone {
+  width: min(300px, (100svh - var(--top) - 3rem) * 0.52);
+  aspect-ratio: 1 / 1.92;
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1rem 1rem;
+  border: 9px solid #102f39;
+  outline: 1px solid var(--line);
+  border-radius: 34px;
+  background: var(--paper);
+  box-shadow: var(--lift);
+  text-align: center;
+}
+.s-phone-time {
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+.s-phone-time b {
+  color: var(--deep);
+  font: 400 1.25rem/1 var(--head);
+}
+.s-phone-ask {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+  margin-top: 0.6rem;
+  min-height: 0;
+  animation: up 0.35s var(--ease) both;
+}
+.s-phone-ask strong {
+  color: var(--deep);
+  font: 400 1.2rem/1.25 var(--head);
+}
+.s-phone-field {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.s-phone-field :is(img, svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.s-phone-field img {
+  object-fit: cover;
+}
+.s-phone-field polygon {
+  fill: none;
+  stroke: #efa823;
+  stroke-width: 1.6;
+}
+.s-phone-yes,
+.s-phone-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  border-radius: 9px;
+  background: var(--bar);
+  color: var(--on-bar);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.s-phone-name {
+  justify-content: flex-start;
+  gap: 2px;
+  padding: 0 0.8rem;
+  background: var(--white);
+  box-shadow: inset 0 0 0 2px var(--mid);
+  color: var(--ink);
+  font-size: 1.35rem;
+}
+.s-phone-name i {
+  width: 2px;
+  height: 1.3em;
+  background: var(--mid);
+}
+.s-phone-sent {
+  align-items: center;
+  justify-content: center;
+}
+.s-phone-sent svg {
+  color: var(--ok-t);
+}
+.s-ten-still {
+  display: grid;
+  gap: 2rem;
+  padding: 3rem clamp(1.1rem, 6vw, 6.5rem);
+}
+.s-ten-still > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+}
+.s-ten-still .s-phone {
+  width: 270px;
+}
+
+/* scene 7: break the seal */
+.s-break {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 1.4rem clamp(1.5rem, 6vw, 6rem);
+  min-height: calc(100svh - var(--top));
+  padding: clamp(2.4rem, 7vh, 4.4rem) clamp(1.1rem, 6vw, 6.5rem);
+  background: var(--night);
+  color: #dcecef;
+  --ring: var(--neon);
+}
+.s-break h2 {
+  color: #f5fafa;
+}
+.s-mini {
+  max-width: 34rem;
+  margin-top: 1.4rem;
+  padding: 1.1rem 1.3rem;
+  border-radius: 10px;
+  background: #f5fafa;
+  color: #12282f;
+  --ring: #2b7181;
+}
+.s-mini-tag {
+  color: #865600;
+  font-weight: 700;
+}
+.s-mini dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  min-height: 44px;
+  border-bottom: 1px solid #cfdfe2;
+}
+.s-mini dt {
+  color: #4b636b;
+}
+.s-mini dd {
+  font-weight: 700;
+}
+.s-digits {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 0;
+  font-size: 1.5rem;
+}
+.s-digits button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 48px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px #7b9aa2;
+  color: #123f4b;
+  font-weight: 700;
+}
+.s-digits .s-wrong {
+  background: #a33725;
+  box-shadow: none;
+  color: #fff;
+}
+.s-prints dd {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+}
+.s-prints > div:last-child {
+  border: 0;
+}
+.s-prints .s-wrong dd {
+  color: #a33725;
+}
+.s-break-hint {
+  margin-top: 0.8rem;
+}
+.s-break-seal {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  text-align: center;
+}
+.s-break-seal > div {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 21rem, 48svh);
+  aspect-ratio: 1;
+  color: #c8f53c;
+}
+.s-break-seal canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.s-break-seal > div:has(+ .s-wrong) {
+  color: #f5a08c;
+}
+.s-break-seal strong {
+  display: block;
+  color: #f5fafa;
+  font: 400 clamp(1.5rem, 1.1rem + 1.3vw, 2.1rem) / 1.2 var(--head);
+}
+.s-break-seal .s-wrong strong {
+  color: #f5a08c;
+}
+.s-break-seal .btn {
+  background: #f5fafa;
+  color: #123f4b;
+}
+.s-break-seal .btn:disabled {
+  visibility: hidden;
+}
+.s-break-note {
+  grid-column: 1 / -1;
+  max-width: 78ch;
+  color: #c3dce1;
+}
+.s-break-note a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #f5fafa;
+  font-weight: 600;
+}
+
+/* scene 8: the form speaks */
+.s-speak {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.6rem, 6vw, 6rem);
+  min-height: calc(100svh - var(--top));
+  padding: clamp(2.4rem, 7vh, 4.4rem) clamp(1.1rem, 6vw, 6.5rem);
+}
+.s-speak {
+  position: relative;
+  overflow: hidden;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(0.4rem, 2svh, 1.4rem) clamp(1.6rem, 6vw, 6rem);
+  padding-block: 1rem 2rem;
+}
+/* one sentence in three languages, sliding sideways */
+.s-tongues {
+  grid-column: 1 / -1;
+  display: flex;
+  width: max-content;
+  margin: 0 -10vw;
+  color: transparent;
+  -webkit-text-stroke: 1.4px #8fb4bb;
+  font: 400 clamp(2.2rem, min(5.4vw, 10svh), 5.6rem) / 1.25 var(--head);
+  white-space: nowrap;
+  animation: s-tongues 46s linear infinite;
+}
+.s-tongues b {
+  margin-right: 0.7em;
+  font-weight: 400;
+}
+@keyframes s-tongues {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.s-speak-paper {
+  position: relative;
+  justify-self: end;
+  width: min(100%, (100svh - var(--top) - 4rem - min(6.8vw, 12.5svh)) * 0.7);
+}
+.s-speak-who {
+  position: absolute !important;
+  z-index: 1;
+  right: calc(100% - 4.4vw);
+  bottom: 0;
+  height: min(40svh, 22vw);
+}
+.s-speak figure {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: var(--lift);
+}
+.s-speak figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.s-speak figure i {
+  position: absolute;
+  border: 3px solid #2b7181;
+  border-radius: 8px;
+  background: rgb(43 113 129 / 0.1);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.s-speak figure i.on {
+  opacity: 1;
+}
+.s-speak-words > p {
+  max-width: 56ch;
+  margin: 1rem 0 1.3rem;
+  font-size: 1.12rem;
+}
+.s-voices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.s-voices b {
+  margin-right: 0.3rem;
+  color: var(--deep);
+}
+.s-voices button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.1rem;
+  border-radius: 9px;
+  background: var(--white);
+  box-shadow: inset 0 0 0 1.5px var(--edge-2);
+  color: var(--deep);
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+.s-voices button[aria-pressed='true'] {
+  background: var(--bar);
+  box-shadow: none;
+  color: var(--on-bar);
+}
+.s-said {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-top: 1.3rem;
+}
+.s-said > svg {
+  flex: none;
+}
+.s-said li {
+  max-width: 54ch;
+  padding: 0.5rem 0.8rem;
+  border-radius: 9px;
+  color: var(--soft);
+  transition: opacity 0.3s;
+}
+.s-said li.on {
+  background: var(--tint);
+  color: var(--deep);
+  font-weight: 600;
+}
+
+/* reduced motion: scene 3 is simply the finished file */
+.s-one-still {
+  height: auto;
+}
+.s-one-still .s-one-stage {
+  position: relative;
+  top: 0;
+  height: auto;
+  padding-block: 3rem;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1) {
+  .s-one {
+    height: 240vh;
+  }
+  .s-one-stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0.8rem;
+    padding-top: 1.2rem;
+  }
+  .s-one-words p {
+    margin: 0.5rem 0;
+    font-size: 1.05rem;
+  }
+  .s-one-words > small {
+    line-height: 1.35;
+  }
+  .s-one-file {
+    align-self: start;
+    margin-top: 0.4rem;
+    gap: 9px;
+    width: min(92%, 26rem, (100svh - var(--top) - 15.5rem) * 0.74);
+    padding: 3.1rem 0.9rem 1rem;
+  }
+  .s-sheet {
+    padding: 0.7rem 0.9rem;
+  }
+  .s-sheet b {
+    font-size: 1.3rem;
+  }
+  .s-slip {
+    gap: 0.3rem;
+    padding: 0.2rem 0.4rem;
+  }
+  .s-slip span {
+    font-size: 0.86rem;
+  }
+  .s-slip small {
+    font-size: 0.8rem;
+  }
+  .s-lens-track {
+    height: 210vh;
+  }
+  .s-lens-words p {
+    min-height: 3.4em; /* room for two lines, so the title never moves into the lens */
+  }
+  .s-ten-track {
+    height: 300vh;
+  }
+  .s-ten-words {
+    max-width: none;
+  }
+  .s-ten-scene {
+    height: 100%;
+    display: grid;
+    align-items: center;
+  }
+  .s-ten-aunty {
+    right: calc(100% - 6vw);
+    height: 25svh;
+  }
+  .s-ten-girl {
+    left: calc(100% - 8vw);
+    height: 22svh;
+  }
+  .s-ten-stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    justify-items: center;
+    gap: 0.8rem;
+    padding: 0.9rem 1.1rem;
+  }
+  .s-ten-stage .s-clock,
+  .s-ten-stage .s-ten-note {
+    display: none; /* the phone itself shows the clock */
+  }
+  .s-ten-stage dl {
+    gap: 0.3rem;
+    margin: 0.6rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+  .s-ten-stage .s-phone {
+    width: min(270px, (100svh - var(--top) - 17rem) * 0.62);
+    aspect-ratio: auto;
+    height: min(100%, 540px);
+    border-width: 7px;
+    border-radius: 26px;
+    padding: 0.7rem;
+  }
+  .s-break,
+  .s-speak {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .s-break-seal > div {
+    width: min(74vw, 17rem);
+  }
+  .s-speak-paper {
+    justify-self: center;
+    width: min(80%, 24rem);
+  }
+  .s-speak-who {
+    right: calc(100% - 17vw);
+    height: 34vw;
+  }
+  .s-speak-words {
+    grid-row: 2;
+  }
+}
+
+/* small phones: the title already says it, so the file gets the room */
+@media (max-width: 760px) and (max-height: 720px) {
+  .s-one-words p {
+    display: none;
+  }
+  .s-lens-round {
+    width: 180px;
+  }
+  .s-one h2 {
+    font-size: 1.45rem;
+  }
+  .s-one-words > small {
+    margin-top: 0.4rem;
+  }
+  .s-one-file {
+    width: min(100%, (100svh - var(--top) - 13.5rem) * 0.86);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s-tongues {
+    animation: none;
+  }
+  .s-lens-track {
+    height: auto;
+  }
+  .s-one-still .s-one-stage {
+    padding-bottom: 14rem;
+  }
+}

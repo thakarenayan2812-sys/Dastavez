@@ -1,0 +1,50 @@
+# One command:  docker compose up --build
+# The database has no public port. The app's database user cannot create, change or drop tables.
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_USER: dastavez_owner
+      POSTGRES_PASSWORD: ${DB_OWNER_PASSWORD:?Run python tools/docker_env.py first}
+      POSTGRES_DB: dastavez
+      APP_PASSWORD: ${DB_APP_PASSWORD:?Run python tools/docker_env.py first}
+    volumes:
+      - db:/var/lib/postgresql/data
+      - ./tools/db_user.sh:/docker-entrypoint-initdb.d/20_db_user.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dastavez_owner -d dastavez"]
+      interval: 3s
+      retries: 40
+  setup:
+    build: .
+    command: ["python", "manage.py", "start", "--no-run"]
+    environment:
+      DASTAVEZ_ENV: /app/data/private/app.env
+      DATABASE_URL: postgresql://dastavez_app:${DB_APP_PASSWORD}@db/dastavez
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8000}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      FIRMS_MAP_KEY: ${FIRMS_MAP_KEY:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      OWNER_DATABASE_URL: postgresql://dastavez_owner:${DB_OWNER_PASSWORD}@db/dastavez
+      APP_ROLE: dastavez_app
+    volumes: ["private:/app/data/private"]
+    depends_on: { db: { condition: service_healthy } }
+  app:
+    build: .
+    environment:
+      DASTAVEZ_ENV: /app/data/private/app.env
+      DATABASE_URL: postgresql://dastavez_app:${DB_APP_PASSWORD}@db/dastavez
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8000}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      FIRMS_MAP_KEY: ${FIRMS_MAP_KEY:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      CONTACT_NAME: ${CONTACT_NAME:-}
+      CONTACT_EMAIL: ${CONTACT_EMAIL:-}
+      HOSTING: ${HOSTING:-}
+    ports: ["8000:8000"]
+    volumes: ["private:/app/data/private"]
+    depends_on: { setup: { condition: service_completed_successfully } }
+    restart: unless-stopped
+volumes: { db: {}, private: {} }

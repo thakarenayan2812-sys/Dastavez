@@ -1,0 +1,47 @@
+/* Words never lie on the contour lines. In the bars every group of words has its own solid box; the lines are only seen
+   between the boxes. :where keeps these rules weak, so a box that already has a colour keeps it. */
+
+/* the panel beside the map */
+:where(.side) > :where(:not(.lines)) {
+  background: var(--white);
+  border-radius: 6px;
+  box-shadow: 0 0 0 8px var(--white);
+}
+
+/* the column beside a claim */
+:where(.desk) > :where(section, div, p) {
+  background: var(--canvas);
+  border-radius: 8px;
+  box-shadow: 0 0 0 6px var(--canvas);
+}
+
+/* the bar on top */
+.rail > .rail-logo,
+.top-bar > .top-logo {
+  padding: 0 0.5rem;
+  margin-left: -0.5rem;
+  background: var(--rail);
+}
+.rail > .rail-logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.rail > .tabs,
+.top-wide > .tabs,
+.top-wide > .prefs,
+.rail .here,
+.top-bar > .tabs-more > button {
+  background: var(--deep-2);
+  border-radius: 9px;
+}
+.rail .here {
+  flex: 0 1 auto;
+}
+.top-wide > .tabs {
+  flex: 0 1 auto;
+}
+.top-wide > .prefs {
+  margin-left: auto;
+  padding-left: 0.6rem;
+}

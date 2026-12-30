@@ -1,0 +1,455 @@
+/* Scene 1: from the river bank up to space. Opening.jsx moves the scene; here is where everything stands. */
+.s-hero {
+  height: 330vh;
+  background: var(--night);
+  color: #fff;
+  --ring: var(--neon);
+}
+.s-hero-stage {
+  --level: 40%; /* the horizon */
+  position: sticky;
+  top: var(--top);
+  height: calc(100svh - var(--top));
+  min-height: 460px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #14414e;
+}
+.s-hero-stage > canvas,
+.s-hero-far {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* the sky and what stands on the horizon */
+.s-hero-far::before {
+  content: '';
+  position: absolute;
+  inset: 0 -2vw calc(100% - var(--level) - 14svh);
+  background: linear-gradient(#0a252e, #123f4b 34%, #1f6070 66%, #4c909b);
+}
+.s-hero-far::after {
+  /* the foot of the hills, down to the first field */
+  content: '';
+  position: absolute;
+  inset: calc(var(--level) + 13svh - 1px) -2vw -110svh;
+  background: #1c5563;
+}
+.s-hero-far > .lines {
+  bottom: calc(100% - var(--level) - 10svh);
+  opacity: 0.7;
+}
+.s-hero-hills {
+  position: absolute;
+  left: -2%;
+  bottom: calc(100% - var(--level) - 13svh);
+  width: 104%;
+  height: 26svh;
+  fill: #2b7181;
+}
+.s-hero-hills path + path {
+  fill: #1c5563;
+}
+.s-h-sun,
+.s-h-mill {
+  position: absolute !important;
+}
+.s-h-sun {
+  right: 4vw;
+  top: calc(var(--level) - 28svh);
+  height: 37svh;
+}
+.s-h-mill {
+  bottom: calc(100% - var(--level) - 10svh);
+  left: 45.5%;
+  height: 13svh;
+}
+.s-h-mill-2 {
+  left: 50%;
+  height: 9svh;
+}
+.s-h-mill-3 {
+  left: 57%;
+  height: 11svh;
+}
+
+/* the land */
+.s-hero-ground {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.s-hero-close {
+  opacity: 0;
+  mask:
+    linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  mask-composite: intersect;
+}
+.s-hero-haze {
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 17svh;
+  background: linear-gradient(#1c5563 3%, rgb(28 85 99 / 0.55) 34%, transparent);
+  pointer-events: none;
+}
+.s-hero-shade {
+  /* the near land is darker, so that the words and the people stand out */
+  position: absolute;
+  inset: calc(var(--level) + 10svh) 0 0;
+  background:
+    linear-gradient(90deg, rgb(9 30 37 / 0.6), rgb(9 30 37 / 0.05) 58%),
+    linear-gradient(transparent, rgb(12 42 51 / 0.5) 85%);
+  mask: linear-gradient(transparent, #000 30%);
+  pointer-events: none;
+}
+
+/* the words */
+.s-hero-words {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  padding: clamp(1.2rem, 5.6svh, 4rem) clamp(1.1rem, 6vw, 6.5rem) 0;
+}
+.s-hero h1 {
+  color: #f5fafa;
+  font-size: clamp(2.7rem, min(6.7vw, 15.5svh), 8.4rem);
+  line-height: 1.02;
+}
+.s-w-line {
+  display: block;
+}
+.s-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  white-space: pre;
+  /* room for the vowel signs above and below the letters */
+  padding: 0.2em 0.05em 0.22em;
+  margin: -0.2em -0.05em -0.22em;
+}
+.s-w > span {
+  display: inline-block;
+  transform-origin: 0 100%;
+  animation: s-w-up 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.75s + var(--n) * 0.1s) both;
+}
+@keyframes s-w-up {
+  from {
+    transform: translateY(125%) rotate(7deg);
+  }
+}
+.s-hero-lead {
+  max-width: 31rem;
+  margin-top: clamp(1rem, 4.4svh, 2.4rem);
+  animation: s-lead 0.9s ease-out 1.7s both;
+}
+@keyframes s-lead {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.s-hero-lead > p {
+  max-width: 34ch;
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
+  line-height: 1.5;
+  color: #f5fafa;
+}
+.s-hero-do {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+/* the bank and everyone on it */
+.s-hero-bank {
+  position: absolute;
+  z-index: 3;
+  inset: auto -4% -2svh;
+  height: 24svh;
+  transform-origin: 70% 100%;
+}
+.s-hero-bank svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #0f3642;
+}
+.s-h {
+  position: absolute;
+  z-index: 3;
+  transform-origin: 50% 100%;
+}
+.s-h > .fig {
+  height: 100%;
+}
+.s-h-tree {
+  z-index: 2;
+  right: 2vw;
+  bottom: 15svh;
+  height: 51svh;
+}
+.s-h-bush {
+  z-index: 2;
+  right: 38.5vw;
+  bottom: 13svh;
+  height: 24svh;
+}
+.s-h-girl {
+  right: 33vw;
+  bottom: 13svh;
+  height: 32svh;
+}
+.s-h-farmer {
+  right: 21vw;
+  bottom: 13.5svh;
+  height: 43svh;
+}
+.s-h-aunty {
+  right: 9vw;
+  bottom: 11svh;
+  height: 49svh;
+}
+.s-h-gardener {
+  right: 25.5vw;
+  bottom: 4svh;
+  height: 25svh;
+}
+.s-h-daisy {
+  right: 1vw;
+  bottom: 0;
+  height: 33svh;
+}
+.s-h-vine {
+  z-index: 5;
+  left: 1vw;
+  bottom: -15svh;
+  height: 39svh;
+}
+.s-h-bloom {
+  z-index: 5;
+  left: 43vw;
+  bottom: -8svh;
+  height: 29svh;
+}
+
+/* the clouds the camera goes through */
+.s-hero-cloud {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 14vw;
+  width: 22vw;
+  opacity: 0;
+  pointer-events: none;
+}
+.s-hero-cloud-1,
+.s-hero-cloud-3,
+.s-hero-cloud-5 {
+  left: auto;
+  right: 12vw;
+  width: 18vw;
+}
+.s-hero-cloud-2 {
+  width: 14vw;
+}
+.s-hero-cloud-4 {
+  width: 12vw;
+}
+.s-hero-cloud-5 {
+  width: 15vw;
+}
+
+/* the water goes down once. Three wave edges slide sideways for ever */
+.s-hero-sea {
+  position: absolute;
+  z-index: 6;
+  inset: 0 -4vw;
+  pointer-events: none;
+}
+.s-hero-water {
+  position: absolute;
+  inset: 24% 0 -30%;
+  animation: s-ebb 3s cubic-bezier(0.55, 0, 0.18, 1) 0.1s both;
+}
+@keyframes s-ebb {
+  to {
+    transform: translateY(66svh);
+  }
+}
+.s-hero-water i {
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='40' viewBox='0 0 420 40'%3E%3Cpath d='M0 22C70 -4 140 -4 210 20S350 46 420 22V40H0Z'/%3E%3C/svg%3E");
+  position: absolute;
+  inset: 0 -420px 0 0;
+  background: #123f4b;
+  mask:
+    var(--wave) 0 0 / 420px 40px repeat-x,
+    linear-gradient(#000 0 0) 0 39px no-repeat;
+  animation: s-wave 7s linear infinite;
+}
+.s-hero-water i:nth-child(1) {
+  top: -22px;
+  background: #63a9ab;
+  opacity: 0.6;
+  animation-duration: 11s;
+  animation-direction: reverse;
+}
+.s-hero-water i:nth-child(2) {
+  top: -4px;
+  background: #2b7181;
+  opacity: 0.9;
+  animation-duration: 8.5s;
+}
+.s-hero-water i:nth-child(3) {
+  top: 16px;
+}
+@keyframes s-wave {
+  to {
+    transform: translateX(-420px);
+  }
+}
+
+/* the last words, over the village */
+.s-hero-over {
+  position: absolute;
+  z-index: 7;
+  inset: auto 0 0;
+  padding: 9rem clamp(1.1rem, 6vw, 6.5rem) clamp(1.2rem, 4.4svh, 2.6rem);
+  background: linear-gradient(transparent, rgb(9 30 37 / 0.88) 62%);
+  opacity: 0;
+  pointer-events: none;
+}
+.s-hero-over span {
+  display: block;
+  font: 400 clamp(1.75rem, 1.1rem + 2.6vw, 3.4rem) / 1.16 var(--head);
+  color: #f5fafa;
+}
+.s-hero-over small {
+  display: block;
+  max-width: 62ch;
+  margin-top: 0.8rem;
+  color: #dcecef;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1) {
+  .s-hero {
+    height: 270vh;
+  }
+  .s-hero-stage {
+    --level: 50%;
+  }
+  .s-hero h1 {
+    font-size: clamp(2.5rem, min(12vw, 7.4svh), 6rem);
+  }
+  .s-hero-lead {
+    margin-top: 0.9rem;
+  }
+  .s-hero-lead > p {
+    margin-bottom: 1rem;
+    line-height: 1.4;
+  }
+  .s-hero-shade {
+    inset: calc(var(--level) + 6svh) 0 0;
+  }
+  .s-hero-far::after {
+    top: calc(var(--level) + 9svh - 1px);
+  }
+  .s-hero-water {
+    top: 26%;
+  }
+  .s-h-sun {
+    right: -8vw;
+    height: 22svh;
+    top: calc(var(--level) - 15svh);
+  }
+  .s-hero-hills {
+    height: 17svh;
+    bottom: calc(100% - var(--level) - 9svh);
+  }
+  .s-h-mill,
+  .s-h-bush,
+  .s-h-daisy {
+    display: none;
+  }
+  .s-hero-bank {
+    height: 15svh;
+  }
+  .s-h-tree {
+    right: -6vw;
+    bottom: 9svh;
+    height: 27svh;
+  }
+  .s-h-girl {
+    right: 64vw;
+    bottom: 8svh;
+    height: 19svh;
+  }
+  .s-h-farmer {
+    right: 38vw;
+    bottom: 8svh;
+    height: 25svh;
+  }
+  .s-h-aunty {
+    right: 10vw;
+    bottom: 7svh;
+    height: 28svh;
+  }
+  .s-h-gardener {
+    right: 46vw;
+    bottom: 5svh;
+    height: 13svh;
+  }
+  .s-h-vine {
+    left: -12vw;
+    height: 24svh;
+    bottom: -7svh;
+  }
+  .s-h-bloom {
+    left: 80vw;
+    height: 17svh;
+    bottom: -4svh;
+  }
+  .s-hero-cloud {
+    left: 3vw;
+    width: 44vw;
+  }
+  .s-hero-cloud-1,
+  .s-hero-cloud-3,
+  .s-hero-cloud-5 {
+    left: auto;
+    right: 2vw;
+    width: 38vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s-hero {
+    height: auto;
+  }
+  .s-hero-stage {
+    position: relative;
+    top: 0;
+  }
+  .s-w > span,
+  .s-hero-lead,
+  .s-hero-water i {
+    animation: none;
+  }
+  .s-hero-water {
+    animation: none;
+    transform: translateY(66svh);
+  }
+  .s-hero-over {
+    position: static;
+    padding-top: 2.4rem;
+    background: var(--night);
+    opacity: 1;
+  }
+}

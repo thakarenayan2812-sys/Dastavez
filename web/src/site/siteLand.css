@@ -1,0 +1,253 @@
+/* The top of the reading pages. The sky and the hills are the dark steps of the one teal. */
+.s-top.s-landed {
+  padding: 0;
+}
+.s-top-head {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  min-height: clamp(370px, 60svh, 620px);
+  padding: clamp(1.8rem, 5vh, 3.4rem) clamp(1.1rem, 6vw, 6.5rem) clamp(4.4rem, 13vh, 7.5rem);
+  background: linear-gradient(#0c2a33, #1c515f 78%);
+}
+.s-top-words {
+  max-width: min(47vw, 50rem);
+}
+.s-top-rest {
+  padding: 0.4rem clamp(1.1rem, 6vw, 6.5rem) clamp(1.8rem, 5vh, 3rem);
+}
+.s-top-words > .s-roles {
+  margin-bottom: 0;
+}
+.s-land {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+.s-land > * {
+  position: absolute;
+  inset: 0;
+}
+.s-land .fig {
+  position: absolute;
+  right: calc(var(--r) * 1%);
+}
+.s-land-far svg,
+.s-land-mid svg {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 52%;
+  fill: #205665;
+}
+.s-land-mid > svg {
+  height: 36%;
+  fill: #2b6a79;
+}
+.s-land-soil {
+  top: auto !important;
+  bottom: -1px !important;
+  width: 100%;
+  height: 15%;
+  fill: var(--night);
+}
+.s-land .s-land-sun {
+  --low: 270%;
+  position: absolute;
+  right: 45%;
+  top: 9%;
+  height: 25%;
+}
+.s-land .s-land-cloud {
+  right: 8%;
+  top: 7%;
+  height: 13%;
+  opacity: 0.24;
+  animation: s-land-drift 34s ease-in-out infinite alternate;
+}
+.s-land .s-two-cloud {
+  right: 58%;
+  top: 4%;
+  height: 11%;
+  animation-duration: 47s;
+}
+@keyframes s-land-drift {
+  to {
+    transform: translateX(-9vw);
+  }
+}
+.s-land .away {
+  animation-play-state: paused;
+}
+
+/* the words come up one after another, as on the first page */
+.s-top-words > h1 .s-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  white-space: pre;
+  /* room for the vowel signs above and below the letters */
+  padding: 0.2em 0.05em 0.22em;
+  margin: -0.2em -0.05em -0.22em;
+}
+.s-top-words > h1 .s-w > span {
+  display: inline-block;
+  animation: s-top-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--n) * 0.09s + 0.1s) both;
+}
+.s-top-words > :not(h1) {
+  animation: up 0.7s var(--ease) 0.4s both;
+}
+@keyframes s-top-up {
+  from {
+    transform: translateY(110%) rotate(4deg);
+  }
+}
+
+@media (max-width: 860px) {
+  .s-top-head {
+    min-height: 0;
+    padding-bottom: clamp(230px, 62vw, 420px);
+  }
+  .s-top-words {
+    max-width: none;
+  }
+  .s-land {
+    top: auto;
+    height: clamp(230px, 62vw, 420px);
+  }
+  .s-land .fig {
+    right: calc(var(--r) * 1.7%);
+  }
+  .s-land .s-land-sun {
+    right: 76%;
+    height: 24%;
+  }
+  .s-two-cloud {
+    display: none;
+  }
+}
+@media print {
+  .s-land {
+    display: none;
+  }
+}
+
+/* what the pages do while they are read. The browser moves these from the scroll position alone. Every kind of thing
+   has its own way of coming in, and all of it stands still when little movement is asked for */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .s-land-sky,
+    .s-land-far,
+    .s-land-mid,
+    .s-land-near {
+      animation: s-sink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 60vh;
+    }
+    .s-land-sky {
+      --sink: 26vh;
+    }
+    .s-land-far {
+      --sink: 17vh;
+    }
+    .s-land-mid {
+      --sink: 10vh;
+    }
+    .s-land-near {
+      --sink: 3vh;
+    }
+    .s-part > h2 {
+      animation: s-in-left linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+    .s-table tbody tr {
+      animation: s-in-deal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 95%;
+      transform-origin: 0 0;
+    }
+    .s-gains > * {
+      animation: s-in-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+    .s-dots li {
+      animation: s-in-right linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .s-steps .s-shotbox {
+      animation: s-in-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+    .s-way .s-way-say {
+      --from: -9vw;
+      animation: s-in-side linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+    .s-way li:nth-child(even) .s-way-say {
+      --from: 9vw;
+    }
+    .s-way .s-shotbox {
+      --tilt: -26deg;
+      animation: s-in-turn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+    .s-way li:nth-child(even) .s-shotbox {
+      --tilt: 26deg;
+    }
+  }
+}
+@keyframes s-sink {
+  to {
+    transform: translateY(var(--sink));
+  }
+}
+@keyframes s-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-70px);
+  }
+}
+@keyframes s-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(46px);
+  }
+}
+@keyframes s-in-deal {
+  from {
+    opacity: 0;
+    transform: translateY(26px) rotate(1.6deg);
+  }
+}
+@keyframes s-in-grow {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+}
+@keyframes s-in-side {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}
+@keyframes s-in-turn {
+  from {
+    opacity: 0;
+    transform: perspective(1100px) rotateY(var(--tilt)) translateY(60px) scale(0.9);
+  }
+}
+@media (max-width: 860px) {
+  .s-way .s-way-say,
+  .s-way li:nth-child(even) .s-way-say {
+    --from: 6vw !important;
+  }
+}

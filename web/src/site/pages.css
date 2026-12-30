@@ -1,0 +1,967 @@
+/* The reading pages of the public website: the guide and the evidence. Colours and type are the app's own. */
+.s-hid {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* the lines of the flood stay visible, but soft enough to read long text over them */
+.s-guide,
+.s-evidence {
+  background: color-mix(in srgb, var(--canvas) 84%, transparent);
+}
+
+/* the dark top, and the dark end of the evidence page */
+.s-top,
+.s-seal {
+  padding: clamp(2.2rem, 6vh, 4rem) clamp(1.1rem, 6vw, 6.5rem) clamp(1.8rem, 5vh, 3rem);
+  background: var(--night);
+  color: #dcecef;
+  --ring: var(--neon);
+}
+.s-top h1,
+.s-seal h2 {
+  color: #f5fafa;
+}
+.s-top h1 {
+  font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4rem);
+  line-height: 1.1;
+}
+.s-lead {
+  max-width: 62ch;
+  margin-top: 0.7rem;
+  font-size: clamp(1.08rem, 1rem + 0.35vw, 1.28rem);
+  line-height: 1.5;
+}
+.s-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 1.5rem 0 2.4rem;
+}
+.s-roles a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 56px;
+  padding: 0.5rem 1.2rem;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1.5px #587f8a;
+  color: #f5fafa;
+  font-size: 1.12rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.s-roles a[aria-current] {
+  background: var(--neon);
+  box-shadow: none;
+  color: var(--on-neon);
+}
+.s-top .s-path-h {
+  color: #f5fafa;
+  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.6rem);
+}
+.s-strong {
+  max-width: 68ch;
+  margin-top: 1.4rem;
+  font-size: 1.12rem;
+  line-height: 1.55;
+}
+.s-strong b {
+  color: #fff;
+}
+.s-seal .btn {
+  margin-top: 1.4rem;
+}
+
+/* one line with stops */
+.s-path {
+  position: relative;
+  margin: 1rem calc(-1 * clamp(1.1rem, 6vw, 6.5rem)) 0;
+}
+.s-path svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 48px;
+}
+.s-path path {
+  fill: none;
+  stroke: var(--neon);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+.s-path ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+}
+.s-path li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 58px 0.7rem 0;
+  text-align: center;
+  line-height: 1.4;
+}
+.s-path li > i {
+  position: absolute;
+  top: -1px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--night);
+  box-shadow: inset 0 0 0 2.5px var(--neon);
+  color: #fff;
+  font-style: normal;
+  font-weight: 700;
+}
+.s-path li:nth-child(even) > i {
+  top: 19px;
+}
+.s-path .s-mine > i {
+  background: var(--neon);
+  color: var(--on-neon);
+}
+.s-path li b {
+  color: #fff;
+}
+.s-path li span {
+  max-width: 24ch;
+  font-size: 0.98rem;
+}
+.s-path .s-mine b {
+  color: var(--neon);
+}
+
+/* parts of a page */
+.s-part {
+  padding: clamp(2.4rem, 7vh, 4.4rem) clamp(1.1rem, 6vw, 6.5rem) 0;
+}
+.s-part:last-child {
+  padding-bottom: clamp(2.4rem, 7vh, 4.4rem);
+}
+.s-evidence .s-part:nth-last-child(2) {
+  padding-bottom: clamp(2.4rem, 7vh, 4.4rem);
+}
+.s-part h2:focus,
+.s-steps h3:focus {
+  outline: none;
+}
+.s-role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 2rem;
+}
+.s-note {
+  max-width: 72ch;
+  margin-top: 0.7rem;
+  color: var(--soft);
+}
+
+/* the steps and the line that follows the scroll */
+.s-walk {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  gap: clamp(1.6rem, 4vw, 4rem);
+  margin-top: 1.6rem;
+}
+.s-line {
+  position: sticky;
+  top: calc(var(--top) + 1.4rem);
+  align-self: start;
+  max-height: calc(100svh - var(--top) - 2rem);
+  overflow: hidden auto;
+  --done: 0;
+  /* a solid box, so the steps never lie on the contour lines */
+  background: var(--canvas);
+  border-radius: 8px;
+  box-shadow: 0 0 0 6px var(--canvas);
+}
+.s-line ol {
+  position: relative;
+}
+.s-line ol::before,
+.s-line ol::after {
+  content: '';
+  position: absolute;
+  left: 13.5px;
+  top: 22px;
+  bottom: 22px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--edge);
+}
+.s-line ol::after {
+  background: var(--fill);
+  transform: scaleY(var(--done));
+  transform-origin: top;
+}
+.s-line button {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.25rem 0.4rem 0.25rem 0;
+  border-radius: 8px;
+  color: var(--soft);
+  text-align: left;
+  line-height: 1.25;
+}
+.s-line button > i {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--canvas);
+  box-shadow: inset 0 0 0 2px var(--edge-2);
+  color: var(--deep);
+  font-style: normal;
+  font-weight: 700;
+}
+.s-line .s-past button > i {
+  background: var(--tint-2);
+  box-shadow: inset 0 0 0 2px var(--fill);
+}
+.s-line button[aria-current] {
+  color: var(--deep);
+  font-weight: 700;
+}
+.s-line button[aria-current] > i {
+  background: var(--neon);
+  box-shadow: none;
+  color: var(--on-neon);
+}
+.s-line label {
+  display: none;
+}
+.s-steps > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 1.2rem clamp(1.4rem, 3vw, 3rem);
+  align-items: start;
+  padding: 1.6rem 0 2.6rem;
+}
+.s-steps > li:first-child {
+  padding-top: 0;
+}
+.s-steps > li + li {
+  border-top: 1px solid var(--line);
+}
+.s-steps h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+  line-height: 1.25;
+}
+.s-steps h3 > i {
+  color: var(--mid);
+  font-style: normal;
+}
+.s-steps li p {
+  max-width: 60ch;
+  margin-top: 0.7rem;
+  font-size: 1.08rem;
+}
+.s-guide .hear {
+  min-height: 44px;
+  margin-top: 0.4rem;
+  padding: 0 0.9rem;
+  box-shadow: inset 0 0 0 1.5px var(--edge-2);
+}
+.s-tip {
+  margin-top: 1rem;
+}
+.s-tip h4 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ok-t);
+  font: 700 1.02rem/1.4 var(--body);
+}
+.s-tip h4 svg {
+  flex: none;
+}
+.s-bad h4 {
+  color: var(--part-t);
+}
+.s-tip ul {
+  margin-top: 0.15rem;
+  padding-left: calc(18px + 0.45rem);
+}
+.s-tip li + li {
+  margin-top: 0.3rem;
+}
+.s-shotbox > button {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow:
+    0 0 0 1px var(--line),
+    var(--lift);
+}
+.s-shotbox > button img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.s-shotbox > button > span {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 7px;
+  background: rgb(9 30 37 / 0.86);
+  color: #fff;
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+.s-tall > button {
+  width: min(100%, 17rem);
+  margin: 0 auto;
+}
+.site .s-shotbox dialog h2 {
+  font-size: 1.4rem;
+}
+.s-bigshot {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+.s-calm {
+  max-width: 62rem;
+  padding: 1.4rem 1.6rem;
+  border-radius: 12px;
+  background: var(--tint);
+}
+.s-calm p {
+  max-width: 60ch;
+  color: var(--deep);
+  font-size: 1.2rem;
+  line-height: 1.55;
+}
+
+/* tables. On phones every row becomes a small list */
+.s-table {
+  width: 100%;
+  margin-top: 1.3rem;
+  border-collapse: collapse;
+  line-height: 1.45;
+}
+.s-table :is(th, td) {
+  padding: 0.75rem 1.2rem 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.s-table thead th {
+  color: var(--soft);
+  font-weight: 600;
+}
+.s-table tbody th {
+  width: 24%;
+  color: var(--deep);
+  font-weight: 700;
+}
+.s-cell {
+  display: none;
+}
+
+/* try it */
+.s-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(1.4rem, 4vw, 3.4rem);
+  align-items: start;
+  margin: 1.4rem 0 2.4rem;
+}
+.s-shown {
+  position: sticky;
+  top: calc(var(--top) + 1rem);
+  padding: 1.1rem 1.4rem 1.2rem;
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: var(--lift);
+}
+.s-example {
+  color: var(--part-t);
+  font-weight: 700;
+}
+.s-all {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+  min-height: 5rem;
+  font: 400 1.35rem/1.2 var(--head);
+  color: var(--deep);
+}
+.s-shown li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 46px;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+.s-weak {
+  margin-top: 0.5rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 0.98rem;
+}
+.s-pick {
+  margin: 0 0 1.2rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.s-pick legend {
+  margin-bottom: 0.4rem;
+  padding: 0;
+  color: var(--deep);
+  font-weight: 700;
+}
+.s-pick > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.s-pick > div label {
+  position: relative;
+  cursor: pointer;
+}
+.s-pick input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.s-pick input + span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: 60px;
+  padding: 0.2rem 0.95rem;
+  border-radius: 8px;
+  background: var(--white);
+  box-shadow: inset 0 0 0 1.5px var(--edge-2);
+  color: var(--deep);
+  font-weight: 600;
+}
+.s-pick input:checked + span {
+  background: var(--bar);
+  box-shadow: none;
+  color: var(--on-bar);
+}
+.s-pick input:focus-visible + span {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+.s-who {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+.s-switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 48px;
+  color: var(--deep);
+  font-weight: 600;
+  cursor: pointer;
+}
+.s-switch input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.s-switch > i {
+  flex: none;
+  width: 50px;
+  height: 28px;
+  padding: 3px;
+  border-radius: 14px;
+  background: var(--edge-2);
+}
+.s-switch > i::before {
+  content: '';
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.25s var(--ease);
+}
+.s-switch input:checked + i {
+  background: var(--fill);
+}
+.s-switch input:checked + i::before {
+  transform: translateX(22px);
+}
+.s-switch input:focus-visible + i {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+.s-knobs > .btn {
+  margin-top: 0.8rem;
+}
+.s-dots {
+  max-width: 72ch;
+  margin-top: 0.7rem;
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+.s-dots li {
+  padding: 0.22rem 0;
+}
+.s-dots li::marker {
+  color: var(--mid);
+}
+.s-because {
+  margin-top: 1rem;
+  color: var(--deep);
+  font: 400 1.35rem/1.35 var(--head);
+}
+
+/* evidence */
+.s-two {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(1.4rem, 4vw, 3.6rem);
+  align-items: start;
+  margin-top: 1.1rem;
+}
+.s-even {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.s-three {
+  margin: 0.9rem 0;
+  padding-left: 1.5rem;
+  list-style: decimal;
+  color: var(--deep);
+  font-size: 1.14rem;
+  font-weight: 600;
+}
+.s-three li {
+  padding: 0.25rem 0 0.25rem 0.3rem;
+}
+.s-radar > div {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #10262d;
+}
+.s-radar img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.s-radar img + img {
+  position: absolute;
+  inset: 0;
+}
+.s-newly {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.s-newly.on {
+  opacity: 1;
+}
+.s-radar > div > i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1.5px;
+  background: #fff;
+  pointer-events: none;
+}
+.s-radar > div > i::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 50%;
+  background: var(--neon);
+  box-shadow: 0 0 0 3px #123f4b;
+}
+.s-radar b {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  max-width: 45%;
+  padding: 0.05rem 0.6rem;
+  border-radius: 6px;
+  background: rgb(9 30 37 / 0.86);
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+.s-radar b + b {
+  left: auto;
+  right: 8px;
+}
+.s-radar > div > input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.s-radar > div:has(input:focus-visible) {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+.s-radar figcaption {
+  margin-top: 0.5rem;
+  color: var(--soft);
+}
+.s-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem clamp(1.4rem, 4vw, 3.4rem);
+  margin-top: 1.6rem;
+}
+.s-results > div > p {
+  color: var(--soft);
+}
+.s-bars li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0 1rem;
+  margin-top: 0.9rem;
+}
+.s-bars span {
+  font-weight: 600;
+}
+.s-bars b {
+  color: var(--deep);
+  font: 400 1.6rem/1.1 var(--head);
+}
+.s-bars li > i {
+  grid-column: 1 / -1;
+  height: 12px;
+  margin: 0.25rem 0;
+  overflow: hidden;
+  border-radius: 0 4px 4px 0;
+  background: var(--track);
+}
+.s-bars li > i > i {
+  display: block;
+  height: 100%;
+  background: var(--water);
+  transform-origin: left;
+}
+.s-bars .s-dry > i > i {
+  background: var(--clay);
+}
+.s-bars small {
+  grid-column: 1 / -1;
+  color: var(--soft);
+  font-size: 0.93rem;
+}
+.s-plain {
+  max-width: 72ch;
+  margin-top: 1.8rem;
+  font-size: 1.12rem;
+}
+.s-plain b {
+  color: var(--deep);
+}
+.s-limits {
+  columns: 2;
+  column-gap: clamp(1.6rem, 5vw, 4.4rem);
+  margin-top: 1.1rem;
+}
+.s-limits > div {
+  break-inside: avoid;
+  margin-bottom: 1.4rem;
+}
+
+@media (max-width: 1180px) {
+  .s-walk {
+    grid-template-columns: 13rem minmax(0, 1fr);
+  }
+  .s-steps > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .s-shotbox {
+    max-width: 40rem;
+  }
+  .s-tall > button {
+    margin: 0;
+  }
+}
+@media (min-width: 620px) and (max-width: 1180px) {
+  .s-steps > li:has(.s-tall) {
+    grid-template-columns: minmax(0, 1fr) 15rem;
+  }
+}
+@media (max-width: 960px) {
+  /* the six stops stand under each other, on a line that runs down */
+  .s-path {
+    margin-inline: 0;
+  }
+  .s-path svg {
+    display: none;
+  }
+  .s-path ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .s-path ol::before {
+    content: '';
+    position: absolute;
+    left: 13.5px;
+    top: 14px;
+    bottom: 34px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--neon);
+  }
+  .s-path li,
+  .s-path li:nth-child(even) {
+    position: relative;
+    align-items: start;
+    padding: 0.1rem 0 0.9rem 46px;
+    text-align: left;
+  }
+  .s-path li > i,
+  .s-path li:nth-child(even) > i {
+    top: 0;
+    left: 0;
+  }
+  .s-path li span {
+    max-width: none;
+  }
+  .s-walk {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+  .s-line {
+    z-index: 3;
+    top: var(--top);
+    margin-inline: calc(-1 * clamp(1.1rem, 6vw, 6.5rem));
+    overflow: visible;
+    background: var(--paper);
+    box-shadow: 0 8px 18px -12px rgb(10 36 44 / 0.5);
+  }
+  .s-line ol {
+    display: none;
+  }
+  .s-line label {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.45rem clamp(1.1rem, 6vw, 6.5rem);
+    color: var(--deep);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .s-line::after {
+    content: '';
+    display: block;
+    height: 3px;
+    background: var(--fill);
+    transform: scaleX(var(--done));
+    transform-origin: left;
+  }
+  .s-two,
+  .s-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .s-results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .s-limits {
+    columns: 1;
+  }
+}
+@media screen and (max-width: 760px) {
+  .s-roles {
+    display: grid;
+    margin-bottom: 1.8rem;
+  }
+  .s-table :is(thead, tbody, tr, th, td) {
+    display: block;
+  }
+  .s-table thead {
+    display: none;
+  }
+  .s-table tr {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .s-table tbody :is(th, td) {
+    width: auto;
+    padding: 0.15rem 0;
+    border: 0;
+  }
+  .s-table tbody th {
+    font-size: 1.1rem;
+  }
+  .s-cell {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--soft);
+    font-size: 0.93rem;
+    font-weight: 600;
+  }
+  .s-even {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* the four answers stay in sight while the evidence below them is changed */
+  .s-shown {
+    z-index: 3;
+    top: calc(var(--top) + 0.4rem);
+    padding: 0.7rem 0.9rem 0.5rem;
+  }
+  .s-all {
+    min-height: 3.6rem;
+    font-size: 1.15rem;
+  }
+  .s-all .stamp {
+    font-size: 1.15rem;
+  }
+  .s-shown li {
+    min-height: 32px;
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+  .s-weak {
+    display: none;
+  }
+  .s-who {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+}
+
+/* Print this guide: black on white, without the bar, the buttons and the panel */
+@media print {
+  .site:has(.s-guide) {
+    color: #000;
+    background: #fff;
+    --ink: #000;
+    --deep: #000;
+    --soft: #222;
+    --mid: #000;
+    --line: #999;
+    --ok-t: #000;
+    --part-t: #000;
+    --bad-t: #000;
+    --tint: #fff;
+    --night: #fff;
+    --neon: #000;
+    --on-neon: #fff;
+  }
+  .site:has(.s-guide)
+    :is(.site-foot, .skip, .s-roles, .s-line, .hear, .s-role .btn, .s-panel, .s-shotbox > button > span),
+  .site:has(.s-guide) .s-try > :is(h2, .s-lead),
+  .site:has(.s-guide) .s-top > .s-lead {
+    display: none !important;
+  }
+  .s-guide .s-top,
+  .s-guide .s-part {
+    padding: 0 0 0.6cm;
+    background: none;
+  }
+  .s-guide :is(h1, h2, h3, h4, b, p, li, span, .s-path-h) {
+    color: #000 !important;
+  }
+  .s-guide h1 {
+    font-size: 22pt;
+  }
+  .s-guide h2 {
+    font-size: 16pt;
+    break-after: avoid;
+  }
+  .s-guide .s-path .s-mine > i {
+    outline: 2px solid #000;
+  }
+  .s-guide .s-path li > i {
+    background: #fff;
+    color: #000;
+    box-shadow: inset 0 0 0 1.5px #000;
+  }
+  .s-try > h3 {
+    font: 400 16pt/1.2 var(--head);
+  }
+  .s-walk {
+    display: block;
+  }
+  .s-steps > li {
+    grid-template-columns: minmax(0, 1fr) 7cm;
+    padding: 0.35cm 0;
+    break-inside: avoid;
+  }
+  .s-steps li p,
+  .s-tip,
+  .s-guide .s-table {
+    font-size: 10.5pt;
+  }
+  .s-shotbox > button {
+    border: 1px solid #999;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .s-shotbox > button img {
+    width: auto;
+    max-width: 100%;
+    max-height: 7.5cm;
+    margin: 0 auto;
+    filter: grayscale(1);
+  }
+  .s-tall > button {
+    width: max-content;
+    max-width: 100%;
+  }
+  .s-guide .s-calm {
+    border: 1.5px solid #000;
+    break-inside: avoid;
+  }
+  .s-guide .s-table tr {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,209 @@
+/* How the figures move. Every movement is a turn or a shift that the graphics card does alone. */
+.fig {
+  position: relative;
+  pointer-events: none;
+  user-select: none;
+}
+.fig-box,
+.fig-box > span {
+  position: absolute;
+}
+.fig-box {
+  inset: 0;
+  transform-origin: 50% 100%;
+}
+.fig img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.fig .is-sway > img {
+  animation: fig-sway 4.6s ease-in-out infinite alternate;
+}
+.fig .is-sway:nth-child(2n) > img {
+  animation-duration: 5.7s;
+  animation-delay: -2.1s;
+}
+.fig .is-sway:nth-child(3n) > img {
+  animation-duration: 6.6s;
+  animation-delay: -3.8s;
+}
+@keyframes fig-sway {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2.2deg);
+  }
+}
+.fig .is-rock > img {
+  animation: fig-rock 3.8s ease-in-out infinite alternate;
+}
+@keyframes fig-rock {
+  from {
+    transform: rotate(-1.1deg);
+  }
+  to {
+    transform: rotate(1.3deg) translateY(-0.6%);
+  }
+}
+.fig .is-look > img {
+  animation: fig-look 5.4s ease-in-out infinite alternate;
+}
+@keyframes fig-look {
+  0%,
+  12% {
+    transform: rotate(-4deg);
+  }
+  88%,
+  100% {
+    transform: rotate(5deg);
+  }
+}
+.fig .is-wave > img {
+  animation: fig-wave 4.2s ease-in-out infinite;
+}
+@keyframes fig-wave {
+  0%,
+  46%,
+  100% {
+    transform: none;
+  }
+  54%,
+  74% {
+    transform: rotate(-13deg);
+  }
+  64%,
+  84% {
+    transform: rotate(11deg);
+  }
+}
+.fig .is-spin > img {
+  animation: fig-spin var(--spin, 9s) linear infinite;
+}
+@keyframes fig-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.fig .is-drift > img {
+  animation: fig-drift 9s ease-in-out infinite alternate;
+}
+.fig .is-drift:last-child > img {
+  animation-direction: alternate-reverse;
+}
+@keyframes fig-drift {
+  from {
+    transform: translateX(-5%);
+  }
+  to {
+    transform: translateX(6%);
+  }
+}
+.fig .is-drip > img {
+  animation: fig-drip 1.5s cubic-bezier(0.5, 0, 0.9, 0.6) infinite;
+}
+@keyframes fig-drip {
+  0% {
+    opacity: 0;
+    transform: translateY(-20%) scale(0.7);
+  }
+  25% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(210%);
+  }
+}
+.fig .is-pour > img {
+  animation: fig-pour 3.6s ease-in-out infinite alternate;
+}
+@keyframes fig-pour {
+  from {
+    transform: rotate(1.5deg);
+  }
+  to {
+    transform: rotate(-3.5deg);
+  }
+}
+/* the wheels of the drawing are seen a little from the side: squeezed outside, turning inside */
+.fig .is-wheel {
+  transform: scaleX(0.524);
+}
+.fig .is-wheel > img {
+  transform: rotate(var(--turn, 0deg));
+}
+.fig.rolling .is-wheel > img {
+  animation: fig-spin 5s linear infinite reverse;
+}
+.fig.away * {
+  animation-play-state: paused !important;
+}
+
+/* how they come in, once */
+.fig-grow > .fig-box,
+.fig-rise > .fig-box,
+.fig-pop > .fig-box {
+  transition: transform 0.95s cubic-bezier(0.28, 1.45, 0.5, 1) var(--d, 0s);
+}
+.fig-rise > .fig-box {
+  transition-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1.08);
+}
+.fig-grow:not(.on) > .fig-box {
+  transform: scale(0.001);
+}
+.fig-pop:not(.on) > .fig-box {
+  transform: scale(0.001) rotate(-14deg);
+}
+.fig-rise:not(.on) > .fig-box {
+  transform: translateY(112%);
+}
+/* the sun and the moon share one place in the sky */
+.sunmoon {
+  position: relative;
+  aspect-ratio: 229 / 228;
+  pointer-events: none;
+}
+.sunmoon.sunmoon > .fig {
+  position: absolute;
+  inset: 0;
+}
+.fig-dawn > .fig-box {
+  transition:
+    transform 2.6s cubic-bezier(0.16, 0.8, 0.3, 1) var(--d, 0.25s),
+    opacity 1s var(--d, 0.25s);
+}
+/* below the horizon: before it is seen, and the one that does not belong to the theme */
+.fig-dawn:not(.on) > .fig-box,
+[data-theme='dark'] .by-day > .fig-box,
+:root:not([data-theme='dark']) .by-night > .fig-box {
+  opacity: 0;
+  transform: translateY(var(--low, 125%));
+  transition:
+    transform 1.3s cubic-bezier(0.5, 0, 0.85, 0.5),
+    opacity 0.6s 0.5s;
+}
+[data-theme='dark'] .by-day img,
+:root:not([data-theme='dark']) .by-night img {
+  animation-play-state: paused;
+}
+.fig .is-breathe > img {
+  animation: fig-breathe 6s ease-in-out infinite alternate;
+}
+@keyframes fig-breathe {
+  from {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fig * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,246 @@
+/* How it works, For offices and About. The rest of their look is in pages.css. */
+.s-more {
+  background: color-mix(in srgb, var(--canvas) 84%, transparent);
+}
+.s-more .s-path-h {
+  margin-top: 2rem;
+}
+.s-in {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--deep);
+  font-weight: 700;
+}
+.s-more .s-part > .btn {
+  margin-top: 1rem;
+}
+
+/* how it works: three people on one line */
+.s-how {
+  background: var(--night);
+  color: #dcecef;
+  --ring: var(--neon);
+}
+.s-how .s-top {
+  padding-bottom: 1rem;
+}
+.s-way {
+  position: relative;
+  padding: 0 clamp(1.1rem, 6vw, 6.5rem);
+}
+.s-way-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 96px;
+  margin-left: -48px;
+  overflow: hidden;
+  will-change: transform;
+}
+.s-way-line > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+.s-way-line path {
+  fill: none;
+  stroke: var(--neon);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+.s-way li {
+  position: static;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.8rem, 2vw, 2rem);
+  min-height: max(32rem, 80svh);
+  padding: 2rem 0;
+}
+.s-way-no {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--night);
+  box-shadow: inset 0 0 0 3px #587f8a;
+  color: #fff;
+  font: 400 1.5rem/1 var(--head);
+  transition:
+    background 0.35s,
+    color 0.35s;
+}
+.s-way-no.on {
+  background: var(--neon);
+  box-shadow: none;
+  color: var(--on-neon);
+}
+.s-way-say {
+  grid-column: 1;
+  grid-row: 1;
+}
+.s-way .s-shotbox {
+  grid-column: 3;
+  grid-row: 1;
+}
+.s-way li:nth-child(even) .s-way-say {
+  grid-column: 3;
+}
+.s-way li:nth-child(even) .s-shotbox {
+  grid-column: 1;
+}
+.s-way .s-tall > button {
+  width: min(100%, 17rem, 42svh);
+  margin: 0 auto;
+}
+.s-way-say h2 {
+  margin: 0.1rem 0 0.8rem;
+  color: #f5fafa;
+  font-size: clamp(1.9rem, 1.2rem + 2vw, 3rem);
+  line-height: 1.12;
+}
+.s-way-say p {
+  max-width: 46ch;
+  font-size: 1.15rem;
+}
+.s-way-say p:first-child {
+  color: #a9c5cb;
+  font-weight: 700;
+}
+.s-way-say a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-top: 0.8rem;
+  color: #f5fafa;
+  font-weight: 700;
+}
+.s-way-end {
+  display: grid;
+  justify-items: center;
+  gap: 1.2rem;
+  padding: 0 1.1rem 3.4rem;
+  text-align: center;
+}
+
+/* for offices */
+.s-gains {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.7rem clamp(1.4rem, 4vw, 3.4rem);
+  margin-top: 1.3rem;
+}
+.s-gains p {
+  margin-top: 0.25rem;
+}
+
+/* about */
+.s-made {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.6rem clamp(1.4rem, 5vw, 4.4rem);
+}
+.s-made > div > p {
+  max-width: 34ch;
+  margin: 0.9rem 0 1.3rem;
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.65rem);
+  line-height: 1.4;
+}
+.s-made figure {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.s-made figure > svg {
+  flex: none;
+}
+.s-made figcaption {
+  max-width: 30ch;
+}
+.s-tools {
+  margin-top: 1rem;
+}
+.s-tools > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 14rem) minmax(0, 1fr);
+  gap: 0.2rem 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.s-tools dt {
+  color: var(--deep);
+  font-weight: 700;
+}
+.s-tools ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.s-tools li {
+  padding: 0.22rem 0.75rem;
+  border-radius: 7px;
+  background: var(--tint);
+  color: var(--deep);
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .s-gains {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .s-made {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* the line runs down on the left, as in the guide */
+  .s-way-line {
+    left: calc(clamp(1.1rem, 6vw, 6.5rem) + 16px);
+    width: 8px; /* nearly straight, through the middle of the numbers */
+    margin-left: 0;
+  }
+  .s-way li,
+  .s-way li:nth-child(even) {
+    grid-template-columns: 40px minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem 0.9rem;
+    min-height: 0;
+    padding: 1.4rem 0 2.4rem;
+  }
+  .s-way-no {
+    grid-column: 1;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+  .s-way li:nth-child(n) .s-way-say {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .s-way li:nth-child(n) .s-shotbox {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .s-way .s-tall > button {
+    margin: 0;
+  }
+  .s-way-end {
+    justify-items: start;
+    padding-inline: clamp(1.1rem, 6vw, 6.5rem);
+    text-align: left;
+  }
+}
+@media (max-width: 620px) {
+  .s-gains,
+  .s-tools > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,213 @@
+{
+ "note": "All people, parcels, papers and answers are made up.",
+ "area": {
+  "code": "SAMPLE1",
+  "name_en": "Sample village",
+  "name_mr": "नमुना गाव",
+  "name_hi": "नमूना गाँव",
+  "scene": "village",
+  "disaster": "flood",
+  "disaster_date": "2025-09-30",
+  "prefix": "DZ",
+  "office": [
+   75.7213,
+   17.7431
+  ]
+ },
+ "claims": [
+  {
+   "id": "DZ-001",
+   "name": "Baban",
+   "name_mr": "बबन",
+   "crop": "soybean",
+   "w": [
+    [
+     "yes",
+     "yes",
+     "named"
+    ],
+    [
+     "yes",
+     "yes",
+     "named"
+    ],
+    [
+     "yes",
+     "yes",
+     "named"
+    ]
+   ],
+   "paper": [
+    "seed_bill",
+    "seed_bill_baban.png"
+   ],
+   "source": "paper"
+  },
+  {
+   "id": "DZ-002",
+   "name": "Savita",
+   "name_mr": "सविता",
+   "crop": "soybean",
+   "w": [
+    [
+     "yes",
+     "yes",
+     "named"
+    ],
+    [
+     "yes",
+     "yes",
+     "named"
+    ],
+    [
+     "yes",
+     "yes",
+     "named"
+    ]
+   ],
+   "account": true
+  },
+  {
+   "id": "DZ-003",
+   "name": "Ramesh",
+   "name_mr": "रमेश",
+   "crop": "maize",
+   "w": [
+    [
+     "yes",
+     "yes",
+     "named"
+    ],
+    [
+     "yes",
+     "yes",
+     "other"
+    ],
+    [
+     "yes",
+     "yes",
+     "other"
+    ]
+   ]
+  },
+  {
+   "id": "DZ-004",
+   "name": "Kisan",
+   "name_mr": "किसन",
+   "crop": "tur",
+   "w": [
+    [
+     "yes",
+     "yes",
+     "named"
+    ],
+    [
+     "yes",
+     "yes",
+     "named"
+    ],
+    [
+     "no",
+     "no",
+     "named"
+    ]
+   ],
+   "paper": [
+    "loan",
+    "loan_entry_kisan.png"
+   ]
+  },
+  {
+   "id": "DZ-005",
+   "name": "Lata",
+   "name_mr": "लता",
+   "crop": "vegetables",
+   "w": [
+    [
+     "yes",
+     "yes",
+     "named"
+    ],
+    [
+     "yes",
+     "yes",
+     "named"
+    ],
+    [
+     "yes",
+     "yes",
+     "named"
+    ]
+   ],
+   "paper": [
+    "lease",
+    "lease_note_lata.png"
+   ]
+  },
+  {
+   "id": "DZ-006",
+   "name": "Sunil",
+   "name_mr": "सुनील",
+   "crop": "cotton",
+   "w": []
+  },
+  {
+   "id": "DZ-007",
+   "name": "Mohan",
+   "name_mr": "मोहन",
+   "crop": "soybean",
+   "w": [],
+   "photo": "DZ-007"
+  },
+  {
+   "id": "DZ-008",
+   "name": "Vimal",
+   "name_mr": "विमल",
+   "crop": "soybean",
+   "w": [],
+   "photo": "DZ-007",
+   "parcel": "DZ-007"
+  }
+ ],
+ "past": [
+  {
+   "claim": "DZ-001",
+   "season": "kharif-2023",
+   "scheme_en": "Crop loss relief",
+   "scheme_mr": "पीक नुकसान मदत",
+   "decision": "approved"
+  },
+  {
+   "claim": "DZ-001",
+   "season": "kharif-2021",
+   "scheme_en": "Flood relief",
+   "scheme_mr": "पूर मदत",
+   "decision": "approved"
+  },
+  {
+   "claim": "DZ-003",
+   "season": "kharif-2024",
+   "scheme_en": "Flood relief",
+   "scheme_mr": "पूर मदत",
+   "decision": "rejected",
+   "reason_en": "Field not in the land record",
+   "reason_mr": "शेत जमीन नोंदीत नाही"
+  },
+  {
+   "claim": "DZ-003",
+   "season": "kharif-2023",
+   "scheme_en": "Crop loss relief",
+   "scheme_mr": "पीक नुकसान मदत",
+   "decision": "rejected",
+   "reason_en": "Field not in the land record",
+   "reason_mr": "शेत जमीन नोंदीत नाही"
+  },
+  {
+   "claim": "DZ-004",
+   "season": "kharif-2025",
+   "scheme_en": "Crop insurance",
+   "scheme_mr": "पीक विमा",
+   "decision": "pending"
+  }
+ ]
+}

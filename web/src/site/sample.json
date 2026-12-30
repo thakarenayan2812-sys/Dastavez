@@ -1,0 +1,130 @@
+{
+ "claim": "DZ-002",
+ "name": {
+  "en": "Savita",
+  "mr": "सविता",
+  "hi": "सविता"
+ },
+ "area_ha": 0.64,
+ "facts": {
+  "pixels": 64,
+  "wet": 1.0,
+  "clear": 1.0,
+  "before": 0.628,
+  "after": 0.242,
+  "photo_metres": 0.0,
+  "flood_yes": 3,
+  "flood_no": 0,
+  "damage_yes": 3,
+  "damage_no": 0,
+  "names_claimant": 3,
+  "names_other": 0,
+  "paper": false,
+  "answered": 3
+ },
+ "questions": [
+  "verified",
+  "verified",
+  "verified",
+  "partial"
+ ],
+ "overall": "partial",
+ "ring": [
+  [
+   40.3,
+   43.35
+  ],
+  [
+   65.51,
+   45.26
+  ],
+  [
+   64.54,
+   59.97
+  ],
+  [
+   39.35,
+   58.06
+  ]
+ ],
+ "photo": [
+  52.42,
+  51.66
+ ],
+ "metres30": 7.24,
+ "map_ring": [
+  [
+   565.5,
+   211.6
+  ],
+  [
+   618.5,
+   215.6
+  ],
+  [
+   616.4,
+   246.5
+  ],
+  [
+   563.5,
+   242.4
+  ]
+ ],
+ "dates": {
+  "radar": "2025-09-30",
+  "before": "2025-09-07",
+  "after": "2025-10-12"
+ },
+ "file": {
+  "claim": "DZ-005",
+  "name": {
+   "en": "Lata",
+   "mr": "लता",
+   "hi": "लता"
+  },
+  "ring": [
+   [
+    42.0,
+    44.3
+   ],
+   [
+    61.9,
+    44.3
+   ],
+   [
+    61.9,
+    58.5
+   ],
+   [
+    42.0,
+    58.5
+   ]
+  ],
+  "answers": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "paper": "lease"
+ },
+ "seal": {
+  "content": {
+   "area_ha": 0.64,
+   "claim": "DZ-002",
+   "farmer": "Savita"
+  },
+  "hash": "7a91d64bafb92f1aa75e2e08ad033d17cb658c653b060a4bef7e0240ab4d030c"
+ },
+ "form": [
+  {
+   "en": "This is a flood claim form. I will read it to you, one part at a time.",
+   "mr": "हा पूर दावा अर्ज आहे. मी तो तुम्हाला एक एक भाग वाचून दाखवते.",
+   "hi": "यह बाढ़ दावा फ़ॉर्म है। मैं इसे आपको एक-एक हिस्सा पढ़कर सुनाती हूँ।"
+  },
+  {
+   "en": "Number 4. Find your field on the map and put a cross on it. If you are not sure, leave it. The officer will find it with you.",
+   "mr": "क्रमांक 4. नकाशावर तुमचे शेत शोधा आणि त्यावर फुलीची खूण करा. खात्री नसेल तर सोडून द्या. अधिकारी तुमच्यासोबत ते शोधतील.",
+   "hi": "नंबर 4. नक्शे पर अपना खेत ढूँढें और उस पर क्रॉस का निशान लगाएँ। पक्का न हो तो छोड़ दें। अधिकारी आपके साथ मिलकर ढूँढेंगे।"
+  }
+ ]
+}

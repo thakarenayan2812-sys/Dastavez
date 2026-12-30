@@ -1,0 +1,104 @@
+[
+ {
+  "who": "ask",
+  "en": "Which is your village?",
+  "mr": "तुमचे गाव कोणते?",
+  "hi": "आपका गाँव कौन सा है?"
+ },
+ {
+  "who": "ask",
+  "en": "What damaged your crop?",
+  "mr": "तुमच्या पिकाचे नुकसान कशामुळे झाले?",
+  "hi": "आपकी फ़सल का नुकसान किससे हुआ?"
+ },
+ {
+  "who": "ask",
+  "en": "Where is your field? Tap your field on the map.",
+  "mr": "तुमचे शेत कुठे आहे? नकाशावर तुमच्या शेतावर टॅप करा.",
+  "hi": "आपका खेत कहाँ है? नक्शे पर अपने खेत पर टैप करें।"
+ },
+ {
+  "who": "ask",
+  "en": "Which crop was there?",
+  "mr": "तिथे कोणते पीक होते?",
+  "hi": "वहाँ कौन सी फ़सल थी?"
+ },
+ {
+  "who": "ask",
+  "en": "Stand in your field and take a photo. Allow location when the phone asks.",
+  "mr": "तुमच्या शेतात उभे राहून फोटो काढा. फोनने विचारल्यास लोकेशनला परवानगी द्या.",
+  "hi": "अपने खेत में खड़े होकर फ़ोटो लें। फ़ोन पूछे तो लोकेशन की अनुमति दें।"
+ },
+ {
+  "who": "ask",
+  "en": "Do you have any paper with your name and this field? If not, that is okay.",
+  "mr": "तुमचे नाव आणि हे शेत असलेला एखादा कागद आहे का? नसेल तरी चालेल.",
+  "hi": "क्या आपके नाम और इस खेत वाला कोई कागज़ है? न हो तो भी चलेगा।"
+ },
+ {
+  "who": "notice",
+  "en": "We ask about this field to prepare a flood claim file. We save your answers, the time and the role you answer in. Only the officer for this area can see them. You can say no, and you can withdraw later.",
+  "mr": "पुराच्या दाव्याची फाइल तयार करण्यासाठी आम्ही या शेताबद्दल विचारत आहोत. आम्ही तुमची उत्तरे, वेळ आणि तुमची भूमिका जतन करतो. ती फक्त या भागातील अधिकारी पाहू शकतात. तुम्ही नाही म्हणू शकता आणि नंतर संमती मागेही घेऊ शकता.",
+  "hi": "बाढ़ के दावे की फ़ाइल बनाने के लिए हम इस खेत के बारे में पूछ रहे हैं। हम आपके जवाब, समय और आपकी भूमिका सेव करते हैं। इन्हें केवल इस क्षेत्र के अधिकारी देख सकते हैं। आप मना कर सकते हैं, और बाद में सहमति वापस भी ले सकते हैं।"
+ },
+ {
+  "who": "notice",
+  "en": "We ask about your field to prepare a flood claim file. We save your answers, mobile number, field, photo, any paper you add, and the time. Only the officer for this area can see them. To help a witness find the field, the officer may show them its place and a photo of it, without your name. You can say no, and you can withdraw later.",
+  "mr": "पुराच्या दाव्याची फाइल तयार करण्यासाठी आम्ही तुमच्या शेताबद्दल विचारत आहोत. आम्ही तुमची उत्तरे, मोबाईल नंबर, शेत, फोटो, तुम्ही जोडलेला कागद आणि वेळ जतन करतो. हे फक्त या भागातील अधिकारी पाहू शकतात. साक्षीदाराला शेत ओळखता यावे म्हणून अधिकारी तुमचे नाव न सांगता शेताची जागा आणि शेताचा फोटो दाखवू शकतात. तुम्ही नाही म्हणू शकता आणि नंतर संमती मागेही घेऊ शकता.",
+  "hi": "बाढ़ के दावे की फ़ाइल बनाने के लिए हम आपके खेत के बारे में पूछ रहे हैं। हम आपके जवाब, मोबाइल नंबर, खेत, फ़ोटो, आपका जोड़ा कागज़ और समय सेव करते हैं। इन्हें केवल इस क्षेत्र के अधिकारी देख सकते हैं। गवाह खेत पहचान सके, इसके लिए अधिकारी आपका नाम बताए बिना खेत की जगह और उसका फ़ोटो दिखा सकते हैं। आप मना कर सकते हैं, और बाद में सहमति वापस भी ले सकते हैं।"
+ },
+ {
+  "who": "notice",
+  "en": "I give this information of my own free will. Nobody forced me, and nobody promised me money for it.",
+  "mr": "मी ही माहिती स्वतःच्या इच्छेने देत आहे. कोणीही जबरदस्ती केलेली नाही आणि त्यासाठी पैशांचे आश्वासन दिलेले नाही.",
+  "hi": "यह जानकारी मैंने अपनी इच्छा से दी है। किसी ने ज़बरदस्ती नहीं की और इसके लिए पैसे का वादा नहीं किया।"
+ },
+ {
+  "who": "notice",
+  "en": "What I have told is true, as far as I know.",
+  "mr": "मी सांगितलेली माहिती माझ्या माहितीप्रमाणे खरी आहे.",
+  "hi": "मैंने जो बताया है वह मेरी जानकारी में सच है।"
+ },
+ {
+  "who": "notice",
+  "en": "The office may use it only to prepare this flood claim file, and may ask my neighbours and village officials about this field.",
+  "mr": "कार्यालय ही माहिती फक्त या पूर दाव्याची फाइल तयार करण्यासाठी वापरू शकते आणि या शेताबद्दल माझ्या शेजाऱ्यांना व ग्राम अधिकाऱ्यांना विचारू शकते.",
+  "hi": "कार्यालय इसका उपयोग केवल इस बाढ़ दावे की फ़ाइल बनाने के लिए कर सकता है, और इस खेत के बारे में मेरे पड़ोसियों और ग्राम अधिकारियों से पूछ सकता है।"
+ },
+ {
+  "who": "notice",
+  "en": "I know that this form does not prove who owns the land and does not promise compensation. The officer decides.",
+  "mr": "या अर्जामुळे जमिनीची मालकी सिद्ध होत नाही आणि भरपाईचे आश्वासन मिळत नाही, हे मला माहीत आहे. निर्णय अधिकारी घेतात.",
+  "hi": "मुझे पता है कि इस फ़ॉर्म से ज़मीन का मालिकाना हक साबित नहीं होता और मुआवज़े का वादा नहीं मिलता। फ़ैसला अधिकारी करते हैं।"
+ },
+ {
+  "who": "notice",
+  "en": "I know that I can see, correct or withdraw this information later at the office.",
+  "mr": "मला ही माहिती नंतर कार्यालयात पाहता, दुरुस्त करता किंवा मागे घेता येते, हे मला माहीत आहे.",
+  "hi": "मुझे पता है कि मैं यह जानकारी बाद में कार्यालय में देख, सुधार या वापस ले सकता हूँ।"
+ },
+ {
+  "who": "ask",
+  "en": "Did flood water reach this field?",
+  "mr": "या शेतात पुराचे पाणी आले होते का?",
+  "hi": "क्या इस खेत में बाढ़ का पानी आया था?"
+ },
+ {
+  "who": "ask",
+  "en": "Was the crop damaged?",
+  "mr": "पिकाचे नुकसान झाले का?",
+  "hi": "क्या फ़सल को नुकसान हुआ?"
+ },
+ {
+  "who": "ask",
+  "en": "Who grew the crop in this field? Write that person's name.",
+  "mr": "या शेतातील पीक कोणी घेतले? त्या व्यक्तीचे नाव लिहा.",
+  "hi": "इस खेत की फ़सल किसने उगाई? उस व्यक्ति का नाम लिखें।"
+ },
+ {
+  "who": "notice",
+  "en": "Are you ready to share this information of your own free will?",
+  "mr": "ही माहिती स्वतःच्या इच्छेने देण्यास तुम्ही तयार आहात का?",
+  "hi": "क्या आप यह जानकारी अपनी इच्छा से देने को तैयार हैं?"
+ }
+]

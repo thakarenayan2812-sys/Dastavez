@@ -1,0 +1,186 @@
+{
+ "credit": "Contains modified Copernicus Sentinel data 2024, 2025, processed by Microsoft Planetary Computer",
+ "source": "https://planetarycomputer.microsoft.com",
+ "note": "Grey value g (0-255): crop NDVI = g/255*1.2-0.2; radar dB = g/255*26-26; burn NBR = g/255*1.4-0.6; cloud class = round(g/255*11).",
+ "scenes": {
+  "village": {
+   "title": {
+    "en": "Sample village",
+    "mr": "नमुना गाव",
+    "hi": "नमूना गाँव"
+   },
+   "place": {
+    "en": "River bend, Solapur district (synthetic parcels)",
+    "mr": "नदीचे वळण, सोलापूर जिल्हा (काल्पनिक शेते)",
+    "hi": "नदी का मोड़, सोलापुर ज़िला (काल्पनिक खेत)"
+   },
+   "bbox": [
+    75.712,
+    17.7345,
+    75.736,
+    17.7475
+   ],
+   "size": [
+    1290,
+    734
+   ],
+   "kind": "flood",
+   "disaster_date": "2025-09-30",
+   "flood_from": "2025-09-18",
+   "radar_before": "2025-09-06",
+   "radar_after": "2025-09-30",
+   "crop_before": "2025-09-07",
+   "crop_after": "2025-10-12",
+   "items": {
+    "crop_2024-10-02": "S2B_MSIL2A_20241002T051649_R062_T43QEV_20241002T092633",
+    "crop_2024-11-11": "S2B_MSIL2A_20241111T051939_R062_T43QEV_20241111T074736",
+    "crop_2025-01-10": "S2B_MSIL2A_20250110T052109_R062_T43QEV_20250110T074832",
+    "crop_2025-02-14": "S2C_MSIL2A_20250214T051941_R062_T43QEV_20250214T102811",
+    "crop_2025-09-07": "S2B_MSIL2A_20250907T051649_R062_T43QEV_20250907T075536",
+    "crop_2025-10-12": "S2C_MSIL2A_20251012T051801_R062_T43QEV_20251012T103929",
+    "crop_2025-11-11": "S2C_MSIL2A_20251111T052051_R062_T43QEV_20251111T083011",
+    "crop_2025-12-16": "S2B_MSIL2A_20251216T052129_R062_T43QEV_20251216T072539",
+    "radar_2025-09-06": "S1A_IW_GRDH_1SDV_20250906T004712_20250906T004737_060860_07940A_rtc",
+    "radar_2025-09-18": "S1A_IW_GRDH_1SDV_20250918T004712_20250918T004737_061035_079B11_rtc",
+    "radar_2025-09-30": "S1A_IW_GRDH_1SDV_20250930T004712_20250930T004737_061210_07A21D_rtc",
+    "radar_2025-10-12": "S1A_IW_GRDH_1SDV_20251012T004713_20251012T004738_061385_07A92A_rtc",
+    "landuse_bhuvan": "ISRO/NRSC Bhuvan WMS, layer lulc:MH_LULC50K_1516 (land use 2015-16)"
+   }
+  },
+  "punjab": {
+   "title": {
+    "en": "Punjab flood, 2025",
+    "mr": "पंजाब पूर, 2025",
+    "hi": "पंजाब बाढ़, 2025"
+   },
+   "place": {
+    "en": "Farmland near the Beas river, Punjab",
+    "mr": "बियास नदीजवळील शेती, पंजाब",
+    "hi": "ब्यास नदी के पास की खेती, पंजाब"
+   },
+   "bbox": [
+    75.045,
+    31.1507,
+    75.105,
+    31.18
+   ],
+   "size": [
+    1290,
+    734
+   ],
+   "kind": "flood",
+   "disaster_date": "2025-09-08",
+   "radar_before": "2025-08-03",
+   "radar_after": "2025-09-08",
+   "crop_before": "2025-07-25",
+   "crop_after": "2025-09-23",
+   "items": {
+    "radar_2025-08-03": "S1A_IW_GRDH_1SDV_20250803T130419_20250803T130444_060372_rtc",
+    "radar_2025-09-08": "S1A_IW_GRDH_1SDV_20250908T130419_20250908T130444_060897_079585_rtc",
+    "crop_2025-07-25": "S2B_MSIL2A_20250725T053649_R005_T43REQ_20250725T075349",
+    "crop_2025-09-23": "S2B_MSIL2A_20250923T053639_R005_T43REQ_20250923T080855",
+    "landuse_bhuvan": "ISRO/NRSC Bhuvan WMS, layer lulc:PB_LULC50K_1516 (land use 2015-16)"
+   }
+  },
+  "district": {
+   "title": {
+    "en": "Large area for the speed test",
+    "mr": "वेग चाचणीसाठी मोठा भाग",
+    "hi": "गति जाँच के लिए बड़ा इलाका"
+   },
+   "place": {
+    "en": "Beas and Sutlej rivers, Punjab",
+    "mr": "बियास आणि सतलज नद्या, पंजाब",
+    "hi": "ब्यास और सतलुज नदियाँ, पंजाब"
+   },
+   "bbox": [
+    75.0,
+    31.08,
+    75.24,
+    31.198
+   ],
+   "size": [
+    1290,
+    734
+   ],
+   "kind": "flood",
+   "disaster_date": "2025-09-08",
+   "radar_before": "2025-08-03",
+   "radar_after": "2025-09-08",
+   "items": {
+    "radar_2025-08-03": "S1A_IW_GRDH_1SDV_20250803T130419_20250803T130444_060372_rtc",
+    "radar_2025-09-08": "S1A_IW_GRDH_1SDV_20250908T130419_20250908T130444_060897_079585_rtc"
+   }
+  },
+  "fire": {
+   "title": {
+    "en": "Farm fires, November 2025",
+    "mr": "शेतातील आग, नोव्हेंबर 2025",
+    "hi": "खेतों की आग, नवंबर 2025"
+   },
+   "place": {
+    "en": "Farmland in Punjab",
+    "mr": "पंजाबमधील शेती",
+    "hi": "पंजाब की खेती"
+   },
+   "bbox": [
+    75.06,
+    31.062,
+    75.12,
+    31.0913
+   ],
+   "size": [
+    1290,
+    734
+   ],
+   "kind": "fire",
+   "disaster_date": "2025-11-12",
+   "burn_before": "2025-10-28",
+   "burn_after": "2025-11-12",
+   "items": {
+    "burn_2025-10-28": "S2C_MSIL2A_20251028T053951_R005_T43REQ_20251028T084920",
+    "burn_2025-11-12": "S2B_MSIL2A_20251112T053959_R005_T43REQ_20251112T074332"
+   }
+  },
+  "sina": {
+   "title": {
+    "en": "Sina river villages",
+    "mr": "सीना नदीकाठची गावे",
+    "hi": "सीना नदी के गाँव"
+   },
+   "place": {
+    "en": "Mohol and North Solapur, Maharashtra",
+    "mr": "मोहोळ आणि उत्तर सोलापूर, महाराष्ट्र",
+    "hi": "मोहोल और उत्तर सोलापुर, महाराष्ट्र"
+   },
+   "bbox": [
+    75.63,
+    17.69,
+    75.8092,
+    17.7795
+   ],
+   "size": [
+    1500,
+    782
+   ],
+   "kind": "flood",
+   "disaster_date": "2025-09-30",
+   "flood_from": "2025-09-18",
+   "radar_before": "2025-09-06",
+   "radar_after": "2025-09-30",
+   "crop_before": "2025-09-07",
+   "crop_after": "2025-10-12",
+   "ready_block": true,
+   "items": {
+    "crop_2025-02-14": "S2C_MSIL2A_20250214T051941_R062_T43QEV_20250214T102811",
+    "crop_2025-09-07": "S2B_MSIL2A_20250907T051649_R062_T43QEV_20250907T075536",
+    "crop_2025-10-12": "S2C_MSIL2A_20251012T051801_R062_T43QEV_20251012T103929",
+    "crop_2025-11-11": "S2C_MSIL2A_20251111T052051_R062_T43QEV_20251111T083011",
+    "radar_2025-09-06": "S1A_IW_GRDH_1SDV_20250906T004712_20250906T004737_060860_07940A_rtc",
+    "radar_2025-09-18": "S1A_IW_GRDH_1SDV_20250918T004712_20250918T004737_061035_079B11_rtc",
+    "radar_2025-09-30": "S1A_IW_GRDH_1SDV_20250930T004712_20250930T004737_061210_07A21D_rtc",
+    "landuse_bhuvan": "ISRO/NRSC Bhuvan WMS, layer lulc:MH_LULC50K_1516 (land use 2015-16)"
+   }
+  }
+ }
+}

@@ -1,0 +1,355 @@
+/* The tabs of the website, the same on every screen. */
+.top-bar {
+  gap: 0.5rem 1rem;
+}
+.top-logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.top-wide {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+.top-wide .tabs {
+  flex: 1;
+}
+.tabs {
+  display: flex;
+  min-width: 0;
+}
+.tabs a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 clamp(0.45rem, 0.62vw, 0.8rem);
+  border-radius: 8px;
+  color: #dcecef;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+/* the line under a tab is drawn from the left, like the shore */
+.tabs a::after {
+  content: '';
+  position: absolute;
+  inset: auto clamp(0.45rem, 0.62vw, 0.8rem) 5px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--neon);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s var(--ease);
+}
+.tabs a:is(:hover, .active) {
+  color: #fff;
+}
+.tabs a:is(:hover, .active)::after {
+  transform: none;
+}
+.top-bar :is(.langs button, .themer) {
+  min-height: 44px;
+}
+.top-bar .themer {
+  width: 44px;
+}
+.top-bar .themer svg {
+  inset: 13px;
+}
+.tabs-more {
+  display: none;
+}
+.tabs-more > button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+  color: #dcecef;
+}
+.tabs-panel {
+  position: absolute;
+  z-index: 20;
+  inset: 100% 0 auto;
+  display: grid;
+  gap: 0.5rem;
+  max-height: calc(100vh - var(--top));
+  overflow-y: auto;
+  padding: 0.7rem clamp(0.7rem, 1.6vw, 1.4rem) 1rem;
+  background: var(--rail);
+  color: #dcecef;
+  box-shadow: 0 18px 30px -18px rgb(0 0 0 / 0.6);
+  animation: tabs-in 0.26s var(--ease) both;
+}
+@keyframes tabs-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+.tabs-panel .tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+.tabs-panel .tabs a {
+  min-height: 48px;
+}
+.tabs-panel .tabs a::after {
+  inset: 11px auto 11px 0;
+  width: 3px;
+  height: auto;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+}
+.tabs-panel .tabs a:is(:hover, .active)::after {
+  transform: none;
+}
+
+/* in the office the tabs stand between the village and the search, or in the menu */
+.rail > .tabs {
+  flex: none;
+  margin-left: auto;
+}
+.rail > .tabs + .find {
+  margin-left: 0;
+}
+.menu-box > .tabs {
+  display: none;
+}
+@media (max-width: 1499px) {
+  .rail > .tabs {
+    display: none;
+  }
+  .rail > .tabs + .find {
+    margin-left: auto;
+  }
+  .menu-box > .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 0.7rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--line);
+  }
+  .menu-box > .tabs a {
+    min-height: 44px;
+    padding: 0 0.8rem;
+    border-radius: 9px;
+    color: var(--deep);
+  }
+}
+@media (min-width: 1500px) and (max-width: 1860px) {
+  .rail > .tabs + .find {
+    flex: 0 0 auto;
+  }
+  .rail > .tabs + .find span {
+    display: none;
+  }
+}
+@media (max-width: 1499px) {
+  .top-wide {
+    display: none;
+  }
+  .tabs-more {
+    display: block;
+  }
+  .top-logo {
+    margin-right: auto;
+  }
+}
+@media (max-width: 420px) {
+  .top-bar .btn {
+    padding: 0.45rem 0.8rem;
+  }
+}
+
+/* the wave between two pages */
+.tide {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.tide > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 116%;
+  transform: translateY(104%);
+  will-change: transform;
+}
+.tide .foam {
+  fill: #63a9ab;
+}
+.tide .deep {
+  fill: #123f4b;
+}
+
+/* the farmer's side: on a wide window the bar stands above the phone, on a phone its button is in the header */
+.phone-page > .top-bar {
+  display: none;
+}
+@media (min-width: 901px) {
+  .phone-page.tabbed > .top-bar {
+    display: flex;
+  }
+  .phone-page.tabbed > .phone {
+    min-height: calc(100vh - var(--top));
+  }
+  .phone-page.tabbed > .phone > header :is(.logo, .prefs, .tabs-more),
+  .phone-page.tabbed > .phone > header.plain {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .phone > header {
+    position: relative;
+    z-index: 3;
+  }
+  .phone > header .tabs-more {
+    margin: 0 -0.5rem 0 -0.4rem;
+  }
+}
+
+/* the way back, and how far the claim is: a line along the lower edge of the header */
+.phone > header > .icon {
+  color: #fff;
+}
+.tabbed .phone > header {
+  position: relative;
+}
+.tabbed .phone > header > .steps {
+  position: absolute;
+  inset: auto 0 0;
+  max-width: none;
+  gap: 3px;
+}
+.tabbed .phone > header > .steps i {
+  height: 5px;
+  border-radius: 0;
+  background: #587f8a;
+}
+.tabbed .phone > header > .steps i.on {
+  background: var(--neon);
+}
+.tabbed .phone > header > .prefs {
+  margin-left: auto;
+}
+
+/* the login: the bar over the map */
+.login:has(> .top-bar) {
+  padding-top: calc(var(--top) + 1.4rem);
+}
+.login > .top-bar {
+  position: absolute;
+  inset: 0 0 auto;
+}
+@media (max-width: 900px) {
+  .login:has(> .top-bar) {
+    padding-top: 46vh;
+  }
+}
+
+/* somebody reads next to the login card */
+.login-who {
+  position: absolute !important;
+  right: calc(min(448px, 100%) + clamp(1rem, 5vw, 5.5rem) - 1.6rem);
+  bottom: 0;
+  height: min(36vh, 20vw);
+}
+@media (max-width: 1100px) {
+  .login-who {
+    display: none;
+  }
+}
+
+/* somebody on the band of a page */
+.shell .page > .page-head > .head-who {
+  align-self: flex-end;
+  height: 8.6rem;
+  margin: -1.2rem 1rem -2.6rem auto;
+}
+.shell .page > .page-head > .head-who + * {
+  margin-left: 0;
+}
+@media (max-width: 860px) {
+  .shell .page > .page-head > .head-who {
+    display: none;
+  }
+}
+
+/* the land around the farmer's phone */
+.fields {
+  position: relative;
+  flex: none;
+  align-self: stretch;
+  justify-self: stretch;
+  width: calc(100% + 2.3rem);
+  height: 9.5rem;
+  margin: 1rem -1.15rem -1.6rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fields > svg {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 46%;
+}
+.fields .hill {
+  fill: #86bbbf;
+}
+.fields .soil {
+  fill: #123f4b;
+}
+[data-theme='dark'] .fields .hill {
+  fill: #25606f;
+}
+[data-theme='dark'] .fields .soil {
+  fill: #0a2028;
+}
+.fields > :is(.fig, .sunmoon) {
+  position: absolute;
+  left: var(--l, auto);
+  right: var(--r, auto);
+  bottom: var(--b, 12%);
+  height: var(--h);
+}
+.fields.wide {
+  display: none;
+}
+@media (min-width: 901px) {
+  .fields:not(.wide) {
+    display: none;
+  }
+  .fields.wide {
+    position: fixed;
+    z-index: -1;
+    inset: var(--top) 0 0;
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 0;
+  }
+  .fields.wide > svg {
+    height: 34%;
+  }
+}
+@media (min-width: 901px) and (max-width: 1160px) {
+  .fields.wide > .far {
+    display: none;
+  }
+}
+@media print {
+  .tabs-more,
+  .fields {
+    display: none;
+  }
+}

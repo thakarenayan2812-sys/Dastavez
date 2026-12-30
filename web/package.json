@@ -1,0 +1,26 @@
+{
+  "name": "dastavez-web",
+  "private": true,
+  "version": "3.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node make_sw.mjs",
+    "test:e2e": "node e2e.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^1.96.0",
+    "maplibre-gl": "^6.23.1",
+    "qrcode-svg": "^1.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@fontsource/mukta": "^6.0.0",
+    "@fontsource/rozha-one": "^6.0.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.6"
+  }
+}

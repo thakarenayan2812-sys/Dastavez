@@ -1,0 +1,5 @@
+# the same line ends on every computer: Linux scripts need LF, Windows ones CRLF
+* text=auto eol=lf
+*.bat text eol=crlf
+*.db binary
+*.traineddata binary

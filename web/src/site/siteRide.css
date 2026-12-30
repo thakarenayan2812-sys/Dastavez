@@ -1,0 +1,326 @@
+/* Scene 4: the bicycle ride. The land slides past in five layers, each at its own speed. */
+.s-ride {
+  --sky-1: #cfe6e9;
+  --sky-2: #eef5f5;
+  --hill-1: #b4d6d9;
+  --hill-2: #86bbbf;
+  --soil: #123f4b;
+  background: var(--sky-2);
+}
+[data-theme='dark'] .s-ride {
+  --sky-1: #0c1e24;
+  --sky-2: #184651;
+  --hill-1: #1b4c58;
+  --hill-2: #25606f;
+  --soil: #0a2028;
+}
+.s-ride-track {
+  height: 560vh;
+}
+.s-ride-stage {
+  --step: 86vw; /* from one stop to the next, the same as in Ride.jsx */
+  --floor: 14svh;
+  position: sticky;
+  top: var(--top);
+  height: calc(100svh - var(--top));
+  min-height: 460px;
+  overflow: hidden;
+  background: linear-gradient(var(--sky-1), var(--sky-2) 70%);
+}
+.s-ride-stage > * {
+  position: absolute;
+}
+.s-ride-sun {
+  left: 0;
+  top: 0;
+  width: 23svh;
+}
+.s-ride-cloud {
+  left: calc(8vw + var(--i) * 38vw);
+  top: calc(6svh + (var(--i) * 5svh));
+  width: calc(15vw - var(--i) * 2vw);
+  opacity: 0.7;
+}
+[data-theme='dark'] .s-ride-cloud {
+  opacity: 0.22;
+}
+.s-ride-back {
+  left: 0;
+  bottom: calc(var(--floor) - 2svh);
+  width: 190vw;
+  height: 36svh;
+  fill: var(--hill-1);
+}
+.s-ride-mid {
+  left: 0;
+  bottom: calc(var(--floor) - 2svh);
+  width: 300vw;
+  height: 18svh;
+}
+.s-ride-mid svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--hill-2);
+}
+.s-ride-mid > .fig,
+.s-ride-front > .fig {
+  position: absolute;
+  left: calc(var(--x) * 100vw);
+  bottom: 8svh;
+  height: calc(var(--tall) * 1svh);
+}
+.s-ride-ground {
+  inset: auto 0 0;
+  height: var(--floor);
+  background: var(--soil);
+}
+.s-ride-road {
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--step) * 4 + 100vw);
+}
+.s-ride-way,
+.s-ride-line {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--floor) - 2.6svh);
+  height: 2.6svh;
+  width: 100%;
+  background: #f1cf9a;
+}
+.s-ride-line {
+  bottom: calc(var(--floor) - 5.2svh);
+  width: 1px;
+  height: 4px;
+  background: var(--neon);
+  transform-origin: 0 50%;
+}
+.s-ride-title {
+  position: absolute;
+  left: 23vw;
+  top: 11svh;
+  width: min(66vw, 62rem);
+}
+.s-ride-title h2 {
+  font-size: clamp(2.2rem, min(5.4vw, 12svh), 5.6rem);
+  line-height: 1.05;
+}
+.s-ride-title p {
+  margin-top: 1rem;
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
+}
+.s-stops > li {
+  position: absolute;
+  left: calc(var(--step) * var(--at));
+  bottom: calc(var(--floor) - 0.8svh);
+  top: 0;
+  width: var(--step);
+}
+.s-stops > li > div:first-child {
+  position: absolute;
+  left: 25vw;
+  top: 10svh;
+  width: min(30vw, 27rem);
+}
+.s-stops h3 {
+  font: 400 clamp(1.75rem, 1rem + 2.3vw, 3.2rem) / 1.12 var(--head);
+  text-wrap: balance;
+}
+.s-stops p {
+  margin-top: 0.8rem;
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
+  line-height: 1.5;
+}
+.s-stops > li > .fig,
+.s-stop-pair {
+  position: absolute;
+  right: 3vw;
+  bottom: 0;
+}
+.s-stop-one {
+  height: 60svh;
+  right: 11vw !important;
+}
+.s-stop-wide {
+  height: min(56svh, 31vw);
+  right: 0 !important;
+}
+.s-stop-globe {
+  height: min(70svh, 34vw);
+  bottom: 1svh !important;
+}
+.s-stop-pair {
+  display: flex;
+  align-items: flex-end;
+  height: 58svh;
+}
+.s-stop-pair .fig:first-child {
+  height: 58svh;
+}
+.s-stop-pair .fig + .fig {
+  height: 30svh;
+  margin-left: -7svh;
+}
+.s-ride-bike {
+  left: 4vw;
+  bottom: calc(var(--floor) - 3svh);
+  height: 54svh;
+  transform-origin: 50% 100%;
+}
+.s-ride-bike > .fig {
+  height: 100%;
+  transform: scaleX(-1); /* the drawing rides to the left */
+}
+/* the claim on the carrier: one more sheet after every stop */
+.s-ride-files {
+  position: absolute;
+  left: 17%;
+  top: 49%;
+  width: 15%;
+  aspect-ratio: 0.8;
+}
+.s-ride-files i {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background:
+    linear-gradient(225deg, var(--neon) 24%, transparent 0),
+    repeating-linear-gradient(#0000 0 5px, #b9d4d8 5px 6.5px) 50% 70% / 66% 46% no-repeat,
+    #fff;
+  box-shadow: 0 0 0 1px #8fb4bb;
+  transform: translateY(-190%) rotate(-30deg);
+  opacity: 0;
+  transition:
+    transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1),
+    opacity 0.25s;
+}
+.s-ride-files i.on {
+  opacity: 1;
+  transform: translate(calc(var(--n) * -9%), calc(var(--n) * -6%)) rotate(calc(-15deg + var(--n) * 6deg));
+}
+.s-ride-front {
+  left: 0;
+  bottom: 0;
+}
+.s-ride-front > .fig {
+  left: calc(var(--step) * 1.45 * var(--stop) + var(--x) * 1vw);
+  bottom: -9svh;
+}
+.s-ride-dots {
+  left: 50%;
+  bottom: 2.2svh;
+  display: flex;
+  gap: 9px;
+  transform: translateX(-50%);
+}
+.s-ride-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #587f8a;
+  transition: transform 0.3s;
+}
+.s-ride-dots i.on {
+  background: var(--neon);
+  transform: scale(1.5);
+}
+
+/* reduced motion: the four stops one below the other */
+.s-ride-still {
+  padding: 3rem clamp(1.1rem, 6vw, 6.5rem);
+}
+.s-ride-still :is(.s-ride-title, li, li > div:first-child, li > .fig, .s-stop-pair) {
+  position: relative;
+  inset: auto !important;
+  width: auto;
+}
+.s-ride-still li > .fig {
+  align-self: flex-start;
+  max-width: 100%;
+}
+.s-ride-still h3 {
+  font-size: 1.7rem;
+}
+.s-ride-still ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.s-ride-still li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+.s-ride-still :is(li > .fig, .s-stop-pair, .s-stop-pair .fig:first-child) {
+  height: 260px;
+}
+.s-ride-still .s-stop-pair .fig + .fig {
+  height: 130px;
+  margin-left: 0;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1) {
+  .s-ride-track {
+    height: 430vh;
+  }
+  .s-ride-stage {
+    --step: 100vw;
+    --floor: 14svh;
+  }
+  .s-ride-title {
+    left: clamp(1.1rem, 6vw, 6.5rem);
+    top: 7svh;
+    width: 88vw;
+  }
+  .s-ride-title h2 {
+    font-size: clamp(2.2rem, 10.5vw, 5rem);
+  }
+  .s-stops > li > div:first-child {
+    left: clamp(1.1rem, 6vw, 6.5rem);
+    top: 5svh;
+    width: 86vw;
+  }
+  .s-ride-bike {
+    left: 2vw;
+    height: 27svh;
+    z-index: 1;
+  }
+  .s-stop-one {
+    height: 42svh;
+    right: 14vw !important;
+  }
+  .s-stop-wide {
+    height: min(38svh, 58vw);
+    right: -3vw !important;
+  }
+  .s-stop-globe {
+    height: min(44svh, 74vw);
+    right: -8vw !important;
+  }
+  .s-stop-pair {
+    right: 2vw;
+    height: 40svh;
+  }
+  .s-stop-pair .fig:first-child {
+    height: 40svh;
+  }
+  .s-stop-pair .fig + .fig {
+    display: none;
+  }
+  .s-ride-sun {
+    width: 15svh;
+  }
+  .s-ride-cloud {
+    width: 30vw;
+    left: calc(2vw + var(--i) * 60vw);
+  }
+  .s-ride-front > .fig {
+    bottom: -12svh;
+    height: calc(var(--tall) * 0.72svh);
+  }
+}

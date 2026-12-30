@@ -1,0 +1,16 @@
+.env
+data/private/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+web/node_modules/
+*.dzb
+.env.*
+*.log
+.claude/
+
+# planning notes, kept on our own computer
+MARKETING_BRIEF.md
+BUSINESS_PAGE_BRIEF.md
