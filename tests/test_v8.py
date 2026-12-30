@@ -367,6 +367,8 @@ def test_render_settings_hold_no_secret_and_no_open_door(monkeypatch):
     from api import config
 
     text = read("render.yaml")
+    docker = read("Dockerfile")  # the pictures are drawn by the user that runs the app, after its folder exists
+    assert docker.index("USER app") < docker.index("RUN python tools/make_ready_pictures.py") < docker.index("CMD ")
     keys = dict(re.findall(r"- key: (\w+)[^\n]*\n\s+(sync: false|value: [^\n]+)", text))
     for k in ("DATABASE_URL", "DATA_KEY", "INDEX_KEY", "SIGNING_KEY", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"):
         assert keys[k] == "sync: false", k

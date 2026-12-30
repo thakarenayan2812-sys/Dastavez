@@ -113,7 +113,7 @@ docker compose exec app cat data/private/FIRST_LOGIN.txt
 2. Render asks for the secret values. Copy them from your own `.env`. The three keys must be the same, or the saved names cannot be read.
 3. When it is online, add `https://YOUR-ADDRESS.onrender.com/api/google/back` to the redirect addresses of the Google client.
 
-The app learns its address from Render, so forms and witness links carry it. On the free plan the app sleeps after 15 quiet minutes, and the next visitor waits about a minute. Its disk is emptied at every restart: claims, photos and papers are safe in the database, and the village pictures are made again when they are opened.
+The app learns its address from Render, so forms and witness links carry it. On the free plan the app sleeps after 15 quiet minutes, and the next visitor waits about a minute. Its disk is emptied at every restart: claims, photos and papers are safe in the database, the pictures of the 12 ready villages are part of the app, and those of other villages are made again when they are opened.
 
 ### Other commands
 
