@@ -11,6 +11,7 @@ from __future__ import annotations
 import functools
 import json
 import math
+import os
 from pathlib import Path
 
 import cv2
@@ -253,7 +254,8 @@ LIVE: Path | None = None  # folder of villages opened in the app; the server set
 bring_back = None  # a function that restores such a folder from the database when the disk is new
 
 
-@functools.lru_cache(maxsize=64)
+# how many villages stay ready in memory. A small server sets SCENES to a low number
+@functools.lru_cache(maxsize=int(os.environ.get("SCENES") or 64))
 def scene(key: str) -> Scene:
     if key in all_scenes()["scenes"]:
         return Scene(key, all_scenes()["scenes"][key], ROOT / key)

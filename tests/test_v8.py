@@ -359,3 +359,22 @@ def test_nothing_of_the_public_pages_is_in_the_offline_list():
     assert len(files) > 5
     for f in files:
         assert not re.search(r"\bs-(way|top|part|shotbox|flood)\b", read(dist / f[1:])), f
+
+
+def test_render_settings_hold_no_secret_and_no_open_door(monkeypatch):
+    from uvicorn.middleware.proxy_headers import _TrustedHosts
+
+    from api import config
+
+    text = read("render.yaml")
+    keys = dict(re.findall(r"- key: (\w+)[^\n]*\n\s+(sync: false|value: [^\n]+)", text))
+    for k in ("DATABASE_URL", "DATA_KEY", "INDEX_KEY", "SIGNING_KEY", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"):
+        assert keys[k] == "sync: false", k
+    assert "://" not in text and "PUBLIC_URL" not in keys
+    trust = _TrustedHosts(keys["PROXY_IPS"].removeprefix("value: "))
+    assert not trust.always_trust and "10.1.2.3" in trust and "8.8.8.8" not in trust
+    # a visitor who sends a made-up address in front is still seen with the real one
+    assert trust.get_trusted_client_address("1.2.3.4, 49.36.10.20, 172.68.1.1, 10.0.0.7")[0] == "49.36.10.20"
+    monkeypatch.delenv("PUBLIC_URL", raising=False)
+    monkeypatch.setenv("RENDER_EXTERNAL_URL", "https://dastavez.onrender.com")
+    assert config.public_url() == "https://dastavez.onrender.com" and config.secure_cookie()

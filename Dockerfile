@@ -12,6 +12,7 @@ COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . ./
 COPY --from=screens /app/web/dist ./web/dist
+RUN python -m compileall -q api engine manage.py
 RUN useradd -m app && mkdir -p data/private && chown -R app data/private
 USER app
 EXPOSE 8000

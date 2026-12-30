@@ -381,8 +381,12 @@ def run(a):
     from api.db import is_pg
     from api.routes import disasters
 
+    for k in ("DATABASE_URL", "DATA_KEY", "INDEX_KEY", "SIGNING_KEY"):
+        config.need(k)
     if not is_pg or os.environ.get("OWNER_DATABASE_URL"):
         tables()  # an older database gets the tables that this version added
+    if not same_keys():
+        raise SystemExit("DATA_KEY is not the key that wrote this database. Copy it again from the .env file.")
     disasters.watch()  # looks again for satellite pictures that were not ready
 
     print(f"\nDastavez is open at {config.public_url()}   (press Ctrl+C to stop)\n")
@@ -705,7 +709,7 @@ def main():
 
     host, port, live = (
         ("--host", {"default": "127.0.0.1"}),
-        ("--port", {"type": int, "default": 8000}),
+        ("--port", {"type": int, "default": int(os.environ.get("PORT") or 8000)}),
         ("--live", {"action": "store_true", "help": "leave Savita's witness answers open, to add them live"}),
     )
     add(

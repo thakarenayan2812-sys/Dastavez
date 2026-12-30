@@ -78,7 +78,8 @@ for p in (PRIVATE, CACHE, LIVE):
 
 
 def public_url() -> str:
-    return opt("PUBLIC_URL", "http://localhost:8000").rstrip("/")
+    # Render tells the app its own address
+    return opt("PUBLIC_URL", opt("RENDER_EXTERNAL_URL", "http://localhost:8000")).rstrip("/")
 
 
 def secure_cookie() -> bool:
