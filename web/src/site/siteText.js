@@ -343,8 +343,6 @@ export const DATA = [
     ),
   ],
 ];
-/** The event this project is made for. The only address on the public pages that leads away from them. */
-export const INCURSION = 'https://incursion.tech';
 /** Every name here is used in the code or by its checks, and stands in the README too. */
 export const TOOLS = [
   [x('Database', 'डेटाबेस', 'डेटाबेस'), 'Neon, PostgreSQL, PostGIS, SQLite, SQLAlchemy, Psycopg'],

@@ -8,8 +8,8 @@ const TEXT = (a) => [
   [
     ['Who we are', 'आम्ही कोण आहोत'],
     [
-      'Dastavez is a student project made for the Incursion hackathon. It is not a government service, and it cannot get you compensation.',
-      'दस्तावेज़ हा Incursion हॅकेथॉनसाठी बनवलेला विद्यार्थी प्रकल्प आहे. ही सरकारी सेवा नाही आणि यातून भरपाई मिळत नाही.',
+      'Dastavez is a student project. It is not a government service, and it cannot get you compensation.',
+      'दस्तावेज़ हा विद्यार्थी प्रकल्प आहे. ही सरकारी सेवा नाही आणि यातून भरपाई मिळत नाही.',
     ],
   ],
   [
@@ -51,8 +51,8 @@ const TEXT = (a) => [
   [
     ['How long', 'किती काळ'],
     [
-      'We erase everything within 30 days after the hackathon ends. If you withdraw, your claim closes at once. A real office must keep records for at least a year, so the app shows an erase date.',
-      'हॅकेथॉन संपल्यानंतर 30 दिवसांत आम्ही सर्व काही पुसतो. तुम्ही संमती मागे घेतल्यास दावा लगेच बंद होतो. खऱ्या कार्यालयाला नोंदी किमान एक वर्ष ठेवाव्या लागतात, म्हणून अ‍ॅप पुसण्याची तारीख दाखवते.',
+      'We erase everything within 30 days after this demo ends. If you withdraw, your claim closes at once. A real office must keep records for at least a year, so the app shows an erase date.',
+      'हा डेमो संपल्यानंतर 30 दिवसांत आम्ही सर्व काही पुसतो. तुम्ही संमती मागे घेतल्यास दावा लगेच बंद होतो. खऱ्या कार्यालयाला नोंदी किमान एक वर्ष ठेवाव्या लागतात, म्हणून अ‍ॅप पुसण्याची तारीख दाखवते.',
     ],
   ],
   [
@@ -106,8 +106,8 @@ export default function Privacy() {
         <h1>{t('Dastavez privacy policy', 'दस्तावेज़ गोपनीयता धोरण')}</h1>
         <p className="note">
           {t(
-            'Last updated: 30 December 2026. Designed with DPDP principles in mind.',
-            'शेवटचा बदल: 30 डिसेंबर 2026. DPDP कायद्याची तत्त्वे लक्षात घेऊन बनवले.',
+            'Last updated: 1 January 2027. Designed with DPDP principles in mind.',
+            'शेवटचा बदल: 1 जानेवारी 2027. DPDP कायद्याची तत्त्वे लक्षात घेऊन बनवले.',
           )}
         </p>
         {TEXT(data).map(([h, b]) => (

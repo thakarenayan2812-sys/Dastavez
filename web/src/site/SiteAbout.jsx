@@ -1,11 +1,10 @@
 // About: what this project is, the data it uses, and every technology it is built with.
 import { Link } from 'react-router-dom';
-import { ExternalLink } from 'lucide-react';
 import { keep, useLang } from '../lib/lang.jsx';
 import { Panu } from '../Panu.jsx';
 import Site from './Site.jsx';
 import { Table, Top } from './SitePage.jsx';
-import { DATA, INCURSION, TOOLS } from './siteText.js';
+import { DATA, TOOLS } from './siteText.js';
 import './siteMore.css';
 
 export default function SiteAbout() {
@@ -15,9 +14,9 @@ export default function SiteAbout() {
     <Site
       title={t('About Dastavez', 'दस्तावेज़बद्दल', 'दस्तावेज़ के बारे में')}
       about={t(
-        'A student project made for the Incursion hackathon: the data and the technology behind it.',
-        'Incursion हॅकेथॉनसाठी बनवलेला विद्यार्थी प्रकल्प: त्यामागचा डेटा आणि तंत्रज्ञान.',
-        'Incursion हैकाथॉन के लिए बनी छात्र परियोजना: इसके पीछे का डेटा और तकनीक।',
+        'A student project: the data and the technology behind it.',
+        'विद्यार्थी प्रकल्प: त्यामागचा डेटा आणि तंत्रज्ञान.',
+        'छात्र परियोजना: इसके पीछे का डेटा और तकनीक।',
       )}
     >
       <div className="s-more">
@@ -36,16 +35,11 @@ export default function SiteAbout() {
               <h2 id="made-h">{t('A student project', 'विद्यार्थी प्रकल्प', 'छात्र परियोजना')}</h2>
               <p>
                 {t(
-                  'Dastavez is a student project. It is made for the Incursion hackathon.',
-                  'दस्तावेज़ हा विद्यार्थी प्रकल्प आहे. तो Incursion हॅकेथॉनसाठी बनवला आहे.',
-                  'दस्तावेज़ एक छात्र परियोजना है। इसे Incursion हैकाथॉन के लिए बनाया गया है।',
+                  'Dastavez is designed and built by students.',
+                  'दस्तावेज़ विद्यार्थ्यांनी तयार केले आहे.',
+                  'दस्तावेज़ को छात्रों ने बनाया है।',
                 )}
               </p>
-              <a className="btn outline" href={INCURSION} target="_blank" rel="noopener noreferrer">
-                <ExternalLink size={18} aria-hidden />
-                <span>incursion.tech</span>
-                <span className="s-hid">{t('opens in a new tab', 'नवीन टॅबमध्ये उघडते', 'नए टैब में खुलता है')}</span>
-              </a>
             </div>
             {keep.get('dz-panu') !== 'away' && (
               <figure>

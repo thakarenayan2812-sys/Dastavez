@@ -217,6 +217,31 @@
     margin: 0 -0.5rem 0 -0.4rem;
   }
 }
+/* small phones: name, languages, theme and menu fit in one row */
+@media (max-width: 480px) {
+  .tabbed .phone > header {
+    gap: 0.25rem;
+    padding-inline: 0.6rem;
+  }
+}
+@media (max-width: 420px) {
+  .tabbed .phone > header .langs button {
+    padding-inline: 0.3rem;
+  }
+  .tabbed .phone > header .logo {
+    gap: 0.3rem;
+  }
+}
+@media (max-width: 374px) {
+  .tabbed .phone > header .langs {
+    gap: 0;
+  }
+}
+@media (max-width: 350px) {
+  .tabbed .phone > header .logo b {
+    display: none;
+  }
+}
 
 /* the way back, and how far the claim is: a line along the lower edge of the header */
 .phone > header > .icon {

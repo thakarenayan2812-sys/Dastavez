@@ -138,7 +138,7 @@ SHARE = {
     ),
     "about": (
         "About Dastavez",
-        "A student project made for the Incursion hackathon: the data and the technology behind it.",
+        "A student project: the data and the technology behind it.",
         "about",
     ),
 }

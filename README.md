@@ -4,7 +4,7 @@
 
 Floods destroy crops, and often the papers that prove a farmer's claim. Dastavez puts the evidence for one field in one sealed file: satellite pictures, a photo, three separate witness answers and any paper the farmer has. **It never approves a claim. The officer decides.**
 
-A student project made for the [Incursion hackathon](https://incursion.tech), problem FH-3, "Disaster Compensation Claim Reconstruction Using Geospatial Evidence".
+A student project, not an official service.
 
 ![Village in 3D: taller means stronger evidence](docs/screenshots/village_3d.jpg)
 

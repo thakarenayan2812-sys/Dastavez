@@ -101,8 +101,8 @@ def test_public_words():
     for said in (*BUSINESS, *SOURCES):
         assert text.count(said.lower()) == 1, said
         text = text.replace(said.lower(), "")
-    assert text.count("https://incursion.tech") == 1  # the event, on the About page
-    text = text.replace("https://incursion.tech", "")
+    for w in ("incursion", "hackathon", "हॅकेथॉन", "हैकाथॉन"):
+        assert w not in text, w  # the pages name no event
     text = text.replace(
         "a government team", ""
     )  # the photo of a panchnama team. Nothing says a government uses the app

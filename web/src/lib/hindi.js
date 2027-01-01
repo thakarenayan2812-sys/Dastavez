@@ -686,8 +686,8 @@ export const HI = {
   Privacy: 'गोपनीयता',
   'Student prototype. Made-up people and parcels.': 'छात्र परियोजना। लोग और खेत काल्पनिक हैं।',
   'Who we are': 'हम कौन हैं',
-  'Dastavez is a student project made for the Incursion hackathon. It is not a government service, and it cannot get you compensation.':
-    'दस्तावेज़ Incursion हैकाथॉन के लिए बनी छात्र परियोजना है। यह सरकारी सेवा नहीं है और इससे मुआवज़ा नहीं मिल सकता।',
+  'Dastavez is a student project. It is not a government service, and it cannot get you compensation.':
+    'दस्तावेज़ एक छात्र परियोजना है। यह सरकारी सेवा नहीं है और इससे मुआवज़ा नहीं मिल सकता।',
   'Please do not enter real details': 'कृपया असली जानकारी न भरें',
   'All farmers, witnesses, papers and claims here are made up. Do not type a real name, mobile number or document.':
     'यहाँ के सभी किसान, गवाह, कागज़ और दावे काल्पनिक हैं। असली नाम, मोबाइल नंबर या कागज़ न दें।',
@@ -702,8 +702,8 @@ export const HI = {
     'उस क्षेत्र का अधिकारी खाता। हमारी टीम खाते चालू या बंद कर सकती है, पर ऐप में दावे नहीं खोल सकती। दावा फ़ाइल का QR कोड स्कैन करने वाले को केवल यह दिखता है कि फ़ाइल बदली गई या नहीं।',
   'Other services': 'दूसरी सेवाएँ',
   'How long': 'कितने समय तक',
-  'We erase everything within 30 days after the hackathon ends. If you withdraw, your claim closes at once. A real office must keep records for at least a year, so the app shows an erase date.':
-    'हैकाथॉन खत्म होने के 30 दिनों के अंदर हम सब कुछ मिटा देते हैं। आप सहमति वापस लें तो दावा तुरंत बंद हो जाता है। असली कार्यालय को रिकॉर्ड कम से कम एक साल रखने होते हैं, इसलिए ऐप मिटाने की तारीख दिखाता है।',
+  'We erase everything within 30 days after this demo ends. If you withdraw, your claim closes at once. A real office must keep records for at least a year, so the app shows an erase date.':
+    'यह डेमो खत्म होने के 30 दिनों के अंदर हम सब कुछ मिटा देते हैं। आप सहमति वापस लें तो दावा तुरंत बंद हो जाता है। असली कार्यालय को रिकॉर्ड कम से कम एक साल रखने होते हैं, इसलिए ऐप मिटाने की तारीख दिखाता है।',
   'Your choices': 'आपके विकल्प',
   'You can say no, withdraw consent, see your data, correct it, ask us to erase it, or name someone to act for you. Use the "My data" page or write to us. A PDF that someone already downloaded cannot be called back.':
     'आप मना कर सकते हैं, सहमति वापस ले सकते हैं, अपनी जानकारी देख, सुधार या मिटवा सकते हैं, या अपनी ओर से किसी को नामित कर सकते हैं। "मेरी जानकारी" पन्ना इस्तेमाल करें या हमें लिखें। जो PDF कोई पहले डाउनलोड कर चुका है वह वापस नहीं ली जा सकती।',
@@ -714,8 +714,8 @@ export const HI = {
     'निजी खाते वाले अधिकारी दो चरणों वाला लॉग इन इस्तेमाल करते हैं। साझा जाँच खाते केवल पासवर्ड से खुलते हैं और उनमें काल्पनिक जानकारी है। नाम, नंबर, फ़ोटो और कागज़ गुप्त रूप में रखे जाते हैं। कोई भी व्यवस्था पूरी तरह सुरक्षित नहीं होती। कुछ गलत हुआ तो हम संबंधित लोगों को बताएँगे।',
   Contact: 'संपर्क',
   'Dastavez privacy policy': 'दस्तावेज़ गोपनीयता नीति',
-  'Last updated: 30 December 2026. Designed with DPDP principles in mind.':
-    'आखिरी बदलाव: 30 दिसंबर 2026। DPDP के सिद्धांतों को ध्यान में रखकर बनाया गया।',
+  'Last updated: 1 January 2027. Designed with DPDP principles in mind.':
+    'आखिरी बदलाव: 1 जनवरी 2027। DPDP के सिद्धांतों को ध्यान में रखकर बनाया गया।',
   'This file has not been changed': 'यह फ़ाइल बदली नहीं गई है',
   'It matches the seal made when it was prepared.': 'यह तैयार करते समय लगी मुहर से मेल खाती है।',
   'This file does not match its seal': 'यह फ़ाइल अपनी मुहर से मेल नहीं खाती',
