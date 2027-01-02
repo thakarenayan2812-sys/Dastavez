@@ -8,6 +8,13 @@ export const EVENTS = {
   photo_added: e('Photo added', 'फोटो जोडला'),
   paper_added: e('Paper added', 'कागद जोडला'),
   form_added: e('Paper form scan added', 'अर्जाची प्रत जोडली'),
+  photo_removed: e('Photo removed by the officer', 'अधिकाऱ्याने फोटो काढून टाकला', 'अधिकारी ने फ़ोटो हटाया'),
+  paper_removed: e('Paper removed by the officer', 'अधिकाऱ्याने कागद काढून टाकला', 'अधिकारी ने काग़ज़ हटाया'),
+  form_removed: e(
+    'Paper form scan removed by the officer',
+    'अधिकाऱ्याने अर्जाची प्रत काढून टाकली',
+    'अधिकारी ने फ़ॉर्म की प्रति हटाई',
+  ),
   paper_marked: e('Officer checked a paper', 'अधिकाऱ्याने कागद तपासला'),
   paper_read_confirmed: e('Paper details confirmed', 'कागदावरील माहितीची खात्री केली'),
   witness_link_made: e('Private witness link made', 'साक्षीदाराची खाजगी लिंक बनवली'),

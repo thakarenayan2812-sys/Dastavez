@@ -564,6 +564,22 @@ def mark(eid: int, b: Mark, m: Me = Depends(officer)):
         return {"ok": True}
 
 
+@r.delete("/evidence/{eid}")
+def remove_evidence(eid: int, m: Me = Depends(officer)):
+    """Takes back a file the office added. What the farmer sent stays. The history keeps that it was there."""
+    with write() as s:
+        e, c = _ev(s, m, eid)
+        claim_for(s, m, c.id)  # a closed claim is not changed any more
+        if e.by != "officer":
+            fail("farmers_file", 403)
+        for w in s.scalars(select(Witness).where(Witness.photo_id == eid)):
+            w.photo_id = None
+        add_event(s, c, f"{e.kind}_removed", m.actor, file=e.sha256, doc=e.doc_type)
+        files.drop(s, e.file)
+        s.delete(e)
+        return {"ok": True}
+
+
 @r.post("/evidence/{eid}/read")
 def read_paper(eid: int, m: Me = Depends(officer), s=Depends(db)):
     """Suggests what the paper says. Nothing is saved until a person confirms."""

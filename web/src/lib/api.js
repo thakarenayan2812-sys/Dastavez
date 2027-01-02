@@ -17,6 +17,10 @@ const WORDS = {
   ],
   server: ['Something went wrong on the server. Try again.', 'सर्व्हरवर अडचण आली. पुन्हा प्रयत्न करा.'],
   login_needed: ['Please log in again.', 'कृपया पुन्हा लॉग इन करा.'],
+  farmers_file: [
+    'The farmer sent this file. Only files added by the office can be removed.',
+    'ही फाइल शेतकऱ्याने पाठवली आहे. फक्त कार्यालयाने जोडलेल्या फाइल काढता येतात.',
+  ],
   not_allowed: ['This account cannot open that.', 'या खात्यातून हे उघडता येत नाही.'],
   not_found: ['This was not found.', 'हे सापडले नाही.'],
   wrong_login: ['The login or password is wrong.', 'लॉग इन किंवा पासवर्ड चुकीचा आहे.'],

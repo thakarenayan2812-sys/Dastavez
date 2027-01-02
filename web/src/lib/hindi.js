@@ -8,6 +8,8 @@ export const HI = {
   'Show numbers': 'आँकड़े दिखाएँ',
   Date: 'तारीख',
   Greenness: 'हरियाली',
+  'The farmer sent this file. Only files added by the office can be removed.':
+    'यह फ़ाइल किसान ने भेजी है। सिर्फ़ दफ़्तर की जोड़ी फ़ाइलें हटाई जा सकती हैं।',
   'No picture': 'तस्वीर नहीं',
   Flood: 'बाढ़',
   'Greenness came back later. That can be weeds, regrowth or a new sowing. It does not mean the lost crop recovered.':

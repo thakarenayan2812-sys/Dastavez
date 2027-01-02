@@ -359,6 +359,49 @@ def test_backup_round_trip(officer, tmp_path, monkeypatch):
         assert c.execute(select(func.count()).select_from(D.Claim)).scalar() >= 8
 
 
+def test_officer_takes_back_an_uploaded_file(officer, logins):
+    from api.db import Blob, Evidence
+    from api.service import Db
+
+    get = lambda: ok(officer.get("/api/claims/DZ-005")).json()
+    png = (S / "lease_note_lata.png").read_bytes()
+    jpg = (S / "photo_DZ-001.jpg").read_bytes()
+    was = get()
+    ids = []
+    for kind, name, data in (("paper", "a.png", png), ("photo", "b.jpg", jpg)):
+        r = officer.post(
+            "/api/claims/DZ-005/evidence", data={"kind": kind, "mark": "checked"}, files={"file": (name, data)}
+        )
+        ids.append(ok(r).json()["id"])
+    with Db() as s:
+        blobs = [s.get(Evidence, i).file for i in ids]
+        assert all(s.get(Blob, b) for b in blobs)
+
+    # another village, a farmer and a visitor cannot remove it
+    other = client()
+    v = logins["villages"][1]  # the first one is the village of this claim
+    ok(other.post("/api/login", json={"login": v["login"], "secret": v["password"]}))
+    assert other.delete(f"/api/evidence/{ids[0]}").status_code == 404
+    f = client(farmer=True)
+    ok(f.post("/api/login", json={"login": logins["farmer"], "secret": logins["pin"]}))
+    assert f.delete(f"/api/evidence/{ids[0]}").status_code in (401, 403)
+    assert client().delete(f"/api/evidence/{ids[0]}").status_code == 401
+
+    for i in ids:
+        ok(officer.delete(f"/api/evidence/{i}"))
+        assert officer.get(f"/api/files/{i}").status_code == 404
+        assert officer.delete(f"/api/evidence/{i}").status_code == 404
+    with Db() as s:
+        assert not any(s.get(Blob, b) for b in blobs)  # the picture itself is gone, not only the link
+    d = get()
+    assert d["evidence"] == was["evidence"] and (d["status"], d["questions"]) == (was["status"], was["questions"])
+    assert d["chain_ok"] and [x["type"] for x in d["events"]][-2:] == ["paper_removed", "photo_removed"]
+
+    # what did not come from the office stays
+    r = officer.delete(f"/api/evidence/{was['evidence'][0]['id']}")
+    assert r.status_code == 403 and get()["evidence"] == was["evidence"]
+
+
 def test_first_fill_of_an_online_database_goes_in_one_go(tmp_path, monkeypatch):
     """The villages are made in a file by another process and sent as one copy. Another file stands in for Neon here."""
     from types import SimpleNamespace

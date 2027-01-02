@@ -17,6 +17,7 @@ import {
   ScanText,
   Send,
   ShieldCheck,
+  Trash2,
   Upload,
   Users,
 } from 'lucide-react';
@@ -869,7 +870,25 @@ function Papers({ d, reload, dead }) {
     [kind, setKind] = useState('seed_bill'),
     [team, setTeam] = useState('panchnama'),
     [read, setRead] = useState(null),
-    [view, setView] = useState(null);
+    [view, setView] = useState(null),
+    [gone, setGone] = useState(null);
+  const name = (e) =>
+      e.kind === 'form'
+        ? t('Paper form', 'कागदी अर्ज')
+        : e.kind === 'paper'
+          ? p(e.doc_name)
+          : e.origin === 'official'
+            ? t('Official photo', 'अधिकृत फोटो')
+            : t('Photo', 'फोटो'),
+    src = (e) => `/api/files/${e.id}?v=${e.sha256.slice(0, 8)}`,
+    // what the farmer sent is not for the office to remove
+    remove = (e) =>
+      !dead &&
+      e.by === 'officer' && (
+        <Btn kind="quiet small" Icon={Trash2} onClick={() => setGone(e)}>
+          {t('Remove', 'काढून टाका', 'हटाएँ')}
+        </Btn>
+      );
   const up = (what) => (e) => {
     const f = e.target.files[0];
     e.target.value = '';
@@ -910,7 +929,7 @@ function Papers({ d, reload, dead }) {
         {photos.map((e) => (
           <figure key={e.id}>
             <button type="button" onClick={() => setView(e)}>
-              <img src={`/api/files/${e.id}`} alt={t('Photo of the field', 'शेताचा फोटो')} loading="lazy" />
+              <img src={src(e)} alt={t('Photo of the field', 'शेताचा फोटो')} loading="lazy" />
             </button>
             <figcaption>
               <b>
@@ -932,6 +951,7 @@ function Papers({ d, reload, dead }) {
                 {e.loc_source === 'phone' &&
                   ` (${t('phone location, not from the photo', 'फोनचे स्थान, फोटोमधील नाही')})`}
               </span>
+              {remove(e)}
             </figcaption>
           </figure>
         ))}
@@ -946,7 +966,7 @@ function Papers({ d, reload, dead }) {
               {e.mime === 'application/pdf' ? (
                 <FileText size={54} aria-label="PDF" />
               ) : (
-                <img src={`/api/files/${e.id}`} alt={p(e.doc_name) || t('Paper form', 'कागदी अर्ज')} loading="lazy" />
+                <img src={src(e)} alt={p(e.doc_name) || t('Paper form', 'कागदी अर्ज')} loading="lazy" />
               )}
             </button>
             <figcaption>
@@ -992,6 +1012,7 @@ function Papers({ d, reload, dead }) {
                   {t('Read this paper', 'हा कागद वाचा')}
                 </Btn>
               )}
+              {remove(e)}
             </figcaption>
           </figure>
         ))}
@@ -1100,6 +1121,42 @@ function Papers({ d, reload, dead }) {
           </div>
         </Dialog>
       )}
+      {gone && (
+        <Dialog
+          title={t('Remove this file?', 'ही फाइल काढून टाकायची का?', 'यह फ़ाइल हटाएँ?')}
+          onClose={() => setGone(null)}
+        >
+          <p>
+            <b>{name(gone)}</b>
+          </p>
+          <p>
+            {t(
+              'It is deleted for good and cannot be brought back. The history of the claim keeps that it was removed.',
+              'ती कायमची पुसली जाईल आणि परत आणता येणार नाही. ती काढल्याची नोंद दाव्याच्या इतिहासात राहील.',
+              'यह हमेशा के लिए मिट जाएगी और वापस नहीं लाई जा सकेगी। इसे हटाने का रिकॉर्ड दावे के इतिहास में रहेगा।',
+            )}
+          </p>
+          <Problem error={act.error} />
+          <div className="row end">
+            <Btn onClick={() => setGone(null)}>{t('Keep it', 'राहू द्या', 'रहने दें')}</Btn>
+            <Btn
+              kind="danger"
+              Icon={Trash2}
+              busy={act.busy === 'gone'}
+              onClick={() =>
+                act.run('gone', async () => {
+                  await call(`/evidence/${gone.id}`, { method: 'DELETE' });
+                  setGone(null);
+                  reload();
+                  toast({ en: 'The file is removed.', mr: 'फाइल काढून टाकली.', hi: 'फ़ाइल हटा दी गई।' });
+                })
+              }
+            >
+              {t('Remove', 'काढून टाका', 'हटाएँ')}
+            </Btn>
+          </div>
+        </Dialog>
+      )}
       {view && (
         <Dialog
           title={
@@ -1110,7 +1167,7 @@ function Papers({ d, reload, dead }) {
           onClose={() => setView(null)}
           wide
         >
-          <img className="full" src={`/api/files/${view.id}`} alt="" />
+          <img className="full" src={src(view)} alt="" />
           <small>
             {t('Hidden location data is removed from this copy.', 'या प्रतीतून लपलेली स्थान माहिती काढली आहे.')}{' '}
             <a href={`/api/files/${view.id}?original=1`} target="_blank" rel="noreferrer">
