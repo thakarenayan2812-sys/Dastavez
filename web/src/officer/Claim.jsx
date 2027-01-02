@@ -184,7 +184,7 @@ export default function Claim() {
             </div>
             <Status s={d.status} big />
           </div>
-          <PaperForm d={d} />
+          <MainFiles d={d} dead={dead} reload={reload} />
           {dead && (
             <p className="problem">
               {d.state === 'closed'
@@ -467,12 +467,12 @@ export default function Claim() {
               </div>
             </Fold>
             {d.packets.length > 0 && (
-              <ul className="packs">
+              <ul className="packs" aria-label={t('Claim files made', 'बनवलेल्या दावा फाइल', 'बनी हुई दावा फ़ाइलें')}>
                 {d.packets.map((k) => (
                   <li key={k.id}>
                     <Link to={`/officer/packets/${k.id}`}>
                       <FileText size={16} aria-hidden />
-                      {k.id}
+                      {t(`Claim file ${k.version}`, `दावा फाइल ${k.version}`, `दावा फ़ाइल ${k.version}`)}
                     </Link>
                     <span>{time(k.at)}</span>
                   </li>
@@ -914,21 +914,74 @@ function FileView({ e, onClose }) {
   );
 }
 
-/** The scanned form, at the top of the claim: it is the original, so it is never hidden in a closed part. */
-function PaperForm({ d }) {
+/** The scanned form and the finished claim file, at the top of the claim, so they are never hidden in a closed part. */
+function MainFiles({ d, dead, reload }) {
   const { t } = useLang(),
+    act = useAct(),
     [view, setView] = useState(null),
-    forms = d.evidence.filter((e) => e.kind === 'form' && e.has_file);
-  if (!forms.length) return null;
+    forms = d.evidence.filter((e) => e.kind === 'form' && e.has_file),
+    made = d.state === 'erased' ? null : d.packets[0],
+    lost = !!d.form_no && !forms.length && !dead;
+  const add = (ev) => {
+    const files = [...ev.target.files];
+    ev.target.value = '';
+    if (files.length)
+      act.run('scan', async () => {
+        try {
+          for (const f of files) {
+            const x = new FormData();
+            x.append('kind', 'form');
+            x.append('file', f);
+            await call(`/claims/${d.id}/evidence`, { form: x });
+          }
+          toast({ en: 'The paper form is saved.', mr: 'कागदी अर्ज जतन झाला.', hi: 'कागज़ी फ़ॉर्म सेव हो गया।' });
+        } finally {
+          reload();
+        }
+      });
+  };
+  if (!forms.length && !made && !lost) return null;
   return (
-    <div className="row paper-form">
-      {forms.map((e, i) => (
-        <OpenFile key={e.id} e={e} onView={setView}>
-          {forms.length === 1
-            ? t('Open the paper form', 'कागदी अर्ज उघडा', 'कागज़ी फ़ॉर्म खोलें')
-            : t(`Open paper form ${i + 1}`, `कागदी अर्ज ${i + 1} उघडा`, `कागज़ी फ़ॉर्म ${i + 1} खोलें`)}
-        </OpenFile>
-      ))}
+    <div className="main-files">
+      {lost && (
+        <p className="note">
+          {t(
+            `The scan of paper form ${d.form_no} is not saved in this claim.`,
+            `कागदी अर्ज ${d.form_no} ची प्रत या दाव्यात जतन झालेली नाही.`,
+            `कागज़ी फ़ॉर्म ${d.form_no} की प्रति इस दावे में सेव नहीं है।`,
+          )}
+        </p>
+      )}
+      <div className="row">
+        {lost && (
+          <label className="btn quiet small">
+            <Upload size={18} aria-hidden />
+            <span>{t('Add the paper form', 'कागदी अर्ज जोडा', 'कागज़ी फ़ॉर्म जोड़ें')}</span>
+            <input
+              type="file"
+              multiple
+              accept="image/jpeg,image/png,application/pdf"
+              disabled={act.busy === 'scan'}
+              onChange={add}
+            />
+          </label>
+        )}
+        {forms.map((e, i) => (
+          <OpenFile key={e.id} e={e} onView={setView}>
+            {forms.length === 1
+              ? t('Open the paper form', 'कागदी अर्ज उघडा', 'कागज़ी फ़ॉर्म खोलें')
+              : t(`Open paper form ${i + 1}`, `कागदी अर्ज ${i + 1} उघडा`, `कागज़ी फ़ॉर्म ${i + 1} खोलें`)}
+          </OpenFile>
+        ))}
+        {made && (
+          <Link className="btn quiet small" to={`/officer/packets/${made.id}`}>
+            <FileCheck2 size={18} aria-hidden />
+            <span>{t('Open the claim file', 'दावा फाइल उघडा', 'दावा फ़ाइल खोलें')}</span>
+          </Link>
+        )}
+        {act.busy === 'scan' && <Wait>{t('Saving', 'जतन करत आहे')}</Wait>}
+      </div>
+      <Problem error={act.error} />
       {view && <FileView e={view} onClose={() => setView(null)} />}
     </div>
   );

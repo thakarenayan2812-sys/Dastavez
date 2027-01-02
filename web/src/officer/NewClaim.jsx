@@ -684,6 +684,24 @@ export default function NewClaim() {
           </Fold>
           <section className="saver">
             <Problem error={act.error} />
+            {act.error && done?.partial && (
+              <p>
+                {t(
+                  `${done.id} is saved, but not all of its files. Press Finish saving, or add them later on the claim page.`,
+                  `${done.id} जतन झाला, पण सर्व फाइल जतन झाल्या नाहीत. "जतन पूर्ण करा" दाबा किंवा नंतर दाव्याच्या पानावर जोडा.`,
+                  `${done.id} सेव हो गया, पर उसकी सभी फ़ाइलें नहीं। "सेव करना पूरा करें" दबाएँ या बाद में दावे के पन्ने पर जोड़ें।`,
+                )}
+              </p>
+            )}
+            {!scans.length && !needs.length && (
+              <p>
+                {t(
+                  'The filled form is not added yet. Add its photo or scan at the top, or later on the claim page.',
+                  'भरलेला अर्ज अजून जोडलेला नाही. त्याचा फोटो किंवा प्रत वर जोडा, किंवा नंतर दाव्याच्या पानावर जोडा.',
+                  'भरा हुआ फ़ॉर्म अभी जोड़ा नहीं गया है। उसकी फ़ोटो या प्रति ऊपर जोड़ें, या बाद में दावे के पन्ने पर।',
+                )}
+              </p>
+            )}
             {needs.length > 0 && (
               <p>
                 {t('Still needed', 'अजून आवश्यक')}: {needs.join(', ')}

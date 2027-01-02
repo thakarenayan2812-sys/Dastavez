@@ -1378,8 +1378,13 @@ td em {
 .papers figcaption > span {
   color: var(--soft);
 }
-.paper-form {
+.main-files {
   margin-top: 0.9rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.main-files .row {
+  justify-content: flex-start;
 }
 .mark {
   min-height: 38px !important;
