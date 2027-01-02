@@ -248,8 +248,9 @@ def test_witness_page_never_says_who_claimed(officer):
         [d["ledger"], d["events"], d["reasons"], d["checks"]]
     )  # not sent to AI, not in the log
     with sv.Db() as s:
-        w = s.scalars(select(Attestation).join(Witness).where(Witness.claim_id == c)).first()
-        assert "Ganesh" not in w.grower_enc
+        rows = s.scalars(select(Attestation).join(Witness).where(Witness.claim_id == c)).all()
+        kept = [x.grower_enc for x in rows if x.grower_enc]  # the second witness wrote no name
+        assert len(rows) == 2 and len(kept) == 1 and "Ganesh" not in kept[0]
     ok(officer.post(f"/api/claims/{c}/grower/neighbour1", json={"same": True}))
     d = ok(officer.get(f"/api/claims/{c}")).json()
     a = d["witnesses"][0]["answer"]
