@@ -6,6 +6,7 @@ import {
   ArrowRight,
   Check,
   ClipboardCheck,
+  Eye,
   FileCheck2,
   FileText,
   Footprints,
@@ -183,6 +184,7 @@ export default function Claim() {
             </div>
             <Status s={d.status} big />
           </div>
+          <PaperForm d={d} />
           {dead && (
             <p className="problem">
               {d.state === 'closed'
@@ -864,6 +866,74 @@ export function Qr({ text, size = 200 }) {
   );
 }
 
+const fileOf = (e) => `/api/files/${e.id}?v=${e.sha256.slice(0, 8)}`,
+  isPdf = (e) => e.mime === 'application/pdf';
+
+/** A word to press, for every file. A PDF opens in its own tab, a picture opens over the page. */
+function OpenFile({ e, onView, children }) {
+  const { t } = useLang(),
+    say = children || t('Open', 'उघडा', 'खोलें');
+  return isPdf(e) ? (
+    <a className="btn quiet small" href={fileOf(e)} target="_blank" rel="noreferrer">
+      <Eye size={18} aria-hidden />
+      <span>{say}</span>
+    </a>
+  ) : (
+    <Btn kind="quiet small" Icon={Eye} onClick={() => onView(e)}>
+      {say}
+    </Btn>
+  );
+}
+
+/** The small picture. If it does not load, a file sign stands in its place, so there is always something to press. */
+function Small({ e, alt }) {
+  const [bad, setBad] = useState(false);
+  return isPdf(e) || bad ? (
+    <FileText size={54} aria-label={isPdf(e) ? 'PDF' : alt} />
+  ) : (
+    <img src={fileOf(e)} alt={alt} loading="lazy" onError={() => setBad(true)} />
+  );
+}
+
+function FileView({ e, onClose }) {
+  const { t, p } = useLang();
+  return (
+    <Dialog
+      title={e.kind === 'photo' ? t('Photo of the field', 'शेताचा फोटो') : p(e.doc_name) || t('Paper form', 'कागदी अर्ज')}
+      onClose={onClose}
+      wide
+    >
+      <img className="full" src={fileOf(e)} alt="" />
+      <small>
+        {t('Hidden location data is removed from this copy.', 'या प्रतीतून लपलेली स्थान माहिती काढली आहे.')}{' '}
+        <a href={`/api/files/${e.id}?original=1`} target="_blank" rel="noreferrer">
+          {t('Open the original', 'मूळ फाइल उघडा')}
+        </a>
+      </small>
+    </Dialog>
+  );
+}
+
+/** The scanned form, at the top of the claim: it is the original, so it is never hidden in a closed part. */
+function PaperForm({ d }) {
+  const { t } = useLang(),
+    [view, setView] = useState(null),
+    forms = d.evidence.filter((e) => e.kind === 'form' && e.has_file);
+  if (!forms.length) return null;
+  return (
+    <div className="row paper-form">
+      {forms.map((e, i) => (
+        <OpenFile key={e.id} e={e} onView={setView}>
+          {forms.length === 1
+            ? t('Open the paper form', 'कागदी अर्ज उघडा', 'कागज़ी फ़ॉर्म खोलें')
+            : t(`Open paper form ${i + 1}`, `कागदी अर्ज ${i + 1} उघडा`, `कागज़ी फ़ॉर्म ${i + 1} खोलें`)}
+        </OpenFile>
+      ))}
+      {view && <FileView e={view} onClose={() => setView(null)} />}
+    </div>
+  );
+}
+
 function Papers({ d, reload, dead }) {
   const { t, p, day } = useLang(),
     act = useAct(),
@@ -880,7 +950,6 @@ function Papers({ d, reload, dead }) {
           : e.origin === 'official'
             ? t('Official photo', 'अधिकृत फोटो')
             : t('Photo', 'फोटो'),
-    src = (e) => `/api/files/${e.id}?v=${e.sha256.slice(0, 8)}`,
     // what the farmer sent is not for the office to remove
     remove = (e) =>
       !dead &&
@@ -929,7 +998,7 @@ function Papers({ d, reload, dead }) {
         {photos.map((e) => (
           <figure key={e.id}>
             <button type="button" onClick={() => setView(e)}>
-              <img src={src(e)} alt={t('Photo of the field', 'शेताचा फोटो')} loading="lazy" />
+              <Small e={e} alt={t('Photo of the field', 'शेताचा फोटो')} />
             </button>
             <figcaption>
               <b>
@@ -951,6 +1020,7 @@ function Papers({ d, reload, dead }) {
                 {e.loc_source === 'phone' &&
                   ` (${t('phone location, not from the photo', 'फोनचे स्थान, फोटोमधील नाही')})`}
               </span>
+              {e.has_file && <OpenFile e={e} onView={setView} />}
               {remove(e)}
             </figcaption>
           </figure>
@@ -959,15 +1029,9 @@ function Papers({ d, reload, dead }) {
           <figure key={e.id}>
             <button
               type="button"
-              onClick={() =>
-                e.mime === 'application/pdf' ? window.open(`/api/files/${e.id}`, '_blank', 'noopener') : setView(e)
-              }
+              onClick={() => (isPdf(e) ? window.open(fileOf(e), '_blank', 'noopener') : setView(e))}
             >
-              {e.mime === 'application/pdf' ? (
-                <FileText size={54} aria-label="PDF" />
-              ) : (
-                <img src={src(e)} alt={p(e.doc_name) || t('Paper form', 'कागदी अर्ज')} loading="lazy" />
-              )}
+              <Small e={e} alt={p(e.doc_name) || t('Paper form', 'कागदी अर्ज')} />
             </button>
             <figcaption>
               <b>{e.kind === 'form' ? t('Paper form', 'कागदी अर्ज') : p(e.doc_name)}</b>
@@ -1012,6 +1076,7 @@ function Papers({ d, reload, dead }) {
                   {t('Read this paper', 'हा कागद वाचा')}
                 </Btn>
               )}
+              {e.has_file && <OpenFile e={e} onView={setView} />}
               {remove(e)}
             </figcaption>
           </figure>
@@ -1157,25 +1222,7 @@ function Papers({ d, reload, dead }) {
           </div>
         </Dialog>
       )}
-      {view && (
-        <Dialog
-          title={
-            view.kind === 'photo'
-              ? t('Photo of the field', 'शेताचा फोटो')
-              : p(view.doc_name) || t('Paper form', 'कागदी अर्ज')
-          }
-          onClose={() => setView(null)}
-          wide
-        >
-          <img className="full" src={src(view)} alt="" />
-          <small>
-            {t('Hidden location data is removed from this copy.', 'या प्रतीतून लपलेली स्थान माहिती काढली आहे.')}{' '}
-            <a href={`/api/files/${view.id}?original=1`} target="_blank" rel="noreferrer">
-              {t('Open the original', 'मूळ फाइल उघडा')}
-            </a>
-          </small>
-        </Dialog>
-      )}
+      {view && <FileView e={view} onClose={() => setView(null)} />}
     </Fold>
   );
 }

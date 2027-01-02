@@ -1375,8 +1375,11 @@ td em {
   line-height: 1.35;
   justify-items: start;
 }
-.papers figcaption span {
+.papers figcaption > span {
   color: var(--soft);
+}
+.paper-form {
+  margin-top: 0.9rem;
 }
 .mark {
   min-height: 38px !important;
