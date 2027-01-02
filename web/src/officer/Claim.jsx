@@ -27,7 +27,7 @@ import { CropArt } from '../crops.jsx';
 import { BeforeAfter, FieldPicture } from '../FieldPicture.jsx';
 import FieldStory from '../FieldStory.jsx';
 import { Count, Thread } from '../motion.jsx';
-import { TEAMS } from '../PhotoCheck.jsx';
+import { far, TEAMS } from '../PhotoCheck.jsx';
 import { clock, useLeft } from '../lib/left.js';
 import AskPeople from './AskPeople.jsx';
 import { Decide, DecideButton, Decided } from './Decision.jsx';
@@ -924,9 +924,9 @@ function Papers({ d, reload, dead }) {
                   : e.distance_m < 1
                     ? t('Inside the field', 'शेताच्या आत')
                     : t(
-                        `${Math.round(e.distance_m)} m from the field`,
-                        `शेतापासून ${Math.round(e.distance_m)} मीटर`,
-                        `खेत से ${Math.round(e.distance_m)} मीटर`,
+                        `${far(e.distance_m)} from the field`,
+                        `शेतापासून ${far(e.distance_m, 'mr')}`,
+                        `खेत से ${far(e.distance_m, 'hi')}`,
                       )}
                 {e.loc_source === 'stamp' && ` (${t('read from the words on it', 'त्यावरील अक्षरांतून वाचले')})`}
                 {e.loc_source === 'phone' &&

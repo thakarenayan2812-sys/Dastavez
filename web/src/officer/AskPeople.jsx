@@ -4,6 +4,7 @@ import { Check, Eye, Link2, Plus, RotateCcw, UserRound } from 'lucide-react';
 import { post, useApi } from '../lib/api.js';
 import { useLang } from '../lib/lang.jsx';
 import { clock, useLeft } from '../lib/left.js';
+import { far } from '../PhotoCheck.jsx';
 import { Btn, Dialog, Input, Problem, useAct, Wait } from '../ui.jsx';
 import { Qr } from './Claim.jsx';
 
@@ -196,7 +197,11 @@ export default function AskPeople({ d, role, onClose, reload }) {
                         ? p(x.kind_name)
                         : x.metres == null
                           ? t('Field not on the map', 'शेत नकाशावर नाही')
-                          : t(`Field ${x.metres} m away`, `शेत ${x.metres} मीटर दूर`, `खेत ${x.metres} मीटर दूर`)}
+                          : t(
+                              `Field ${far(x.metres)} away`,
+                              `शेत ${far(x.metres, 'mr')} दूर`,
+                              `खेत ${far(x.metres, 'hi')} दूर`,
+                            )}
                       {x.passed && `. ${t('Does not know this field', 'हे शेत माहीत नाही', 'यह खेत नहीं जानते')}`}
                       {x.role && x.role !== role && `. ${t('Already asked', 'आधीच विचारले')}`}
                     </small>

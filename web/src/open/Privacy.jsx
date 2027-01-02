@@ -45,7 +45,7 @@ const TEXT = (a) => [
     [
       `${a?.hosting ? `Our hosting company runs the app: ${a.hosting}. ` : 'This copy runs on our own computer. '}${a?.neon ? 'The database is kept by Neon, in Singapore. ' : ''}${a?.ask_on ? 'If an officer uses "Ask the file", the question and the claim evidence go to Google Gemini, after names and mobile numbers are removed. Google may process it outside India and use it to improve its products. ' : '"Ask the file" is not connected to any outside AI service on this server. '}The street map comes from OpenFreeMap. Papers are read on our own server.`,
       `${a?.hosting ? `आमची होस्टिंग कंपनी अ‍ॅप चालवते: ${a.hosting}. ` : 'ही प्रत आमच्या स्वतःच्या संगणकावर चालते. '}${a?.neon ? 'माहितीसाठा Neon कंपनी सिंगापूरमध्ये ठेवते. ' : ''}${a?.ask_on ? 'अधिकाऱ्याने "फाइलला विचारा" वापरल्यास प्रश्न आणि दाव्याचा पुरावा, नावे आणि मोबाईल नंबर काढून, Google Gemini कडे जातो. Google ती माहिती भारताबाहेर वापरू शकते. ' : 'या सर्व्हरवर "फाइलला विचारा" कोणत्याही बाहेरच्या AI सेवेशी जोडलेले नाही. '}रस्त्यांचा नकाशा OpenFreeMap वरून येतो. कागद आमच्याच सर्व्हरवर वाचले जातात.`,
-      `${a?.hosting ? `हमारी होस्टिंग कंपनी ऐप चलाती है: ${a.hosting}. ` : 'यह प्रति हमारे अपने कंप्यूटर पर चलती है। '}${a?.neon ? 'जानकारी का भंडार Neon कंपनी सिंगापुर में रखती है। ' : ''}${a?.ask_on ? 'अधिकारी "फ़ाइल से पूछें" इस्तेमाल करे तो सवाल और दावे के सबूत, नाम और मोबाइल नंबर हटाकर, Google Gemini को जाते हैं। Google उन्हें भारत के बाहर इस्तेमाल कर सकता है और अपनी सेवाएँ सुधारने में लगा सकता है। ' : 'इस सर्वर पर "फ़ाइल से पूछें" किसी बाहरी AI सेवा से जुड़ा नहीं है। '}सड़कों का नक्शा OpenFreeMap से आता है। कागज़ हमारे अपने सर्वर पर पढ़े जाते हैं।`,
+      `${a?.hosting ? `हमारी होस्टिंग कंपनी ऐप चलाती है: ${a.hosting}। ` : 'यह प्रति हमारे अपने कंप्यूटर पर चलती है। '}${a?.neon ? 'जानकारी का भंडार Neon कंपनी सिंगापुर में रखती है। ' : ''}${a?.ask_on ? 'अधिकारी "फ़ाइल से पूछें" इस्तेमाल करे तो सवाल और दावे के सबूत, नाम और मोबाइल नंबर हटाकर, Google Gemini को जाते हैं। Google उन्हें भारत के बाहर इस्तेमाल कर सकता है और अपनी सेवाएँ सुधारने में लगा सकता है। ' : 'इस सर्वर पर "फ़ाइल से पूछें" किसी बाहरी AI सेवा से जुड़ा नहीं है। '}सड़कों का नक्शा OpenFreeMap से आता है। कागज़ हमारे अपने सर्वर पर पढ़े जाते हैं।`,
     ],
   ],
   [
@@ -78,7 +78,7 @@ const TEXT = (a) => [
     [
       `${a?.contact_name || 'The Dastavez student team'}${a?.contact_email ? `, ${a.contact_email}. We reply within 7 days.` : '.'} In India you can also complain to the Data Protection Board of India, once its complaint process applies.`,
       `${a?.contact_name || 'दस्तावेज़चा विद्यार्थी संघ'}${a?.contact_email ? `, ${a.contact_email}. आम्ही 7 दिवसांत उत्तर देतो.` : '.'} तक्रार प्रक्रिया लागू झाल्यावर भारतीय माहिती संरक्षण मंडळाकडेही तक्रार करता येते.`,
-      `${a?.contact_name || 'दस्तावेज़ की छात्र टीम'}${a?.contact_email ? `, ${a.contact_email}. हम 7 दिनों में जवाब देते हैं।` : '.'} शिकायत की प्रक्रिया लागू होने पर भारतीय डेटा संरक्षण बोर्ड से भी शिकायत की जा सकती है।`,
+      `${a?.contact_name || 'दस्तावेज़ की छात्र टीम'}${a?.contact_email ? `, ${a.contact_email}. हम 7 दिनों में जवाब देते हैं।` : '।'} शिकायत की प्रक्रिया लागू होने पर भारतीय डेटा संरक्षण बोर्ड से भी शिकायत की जा सकती है।`,
     ],
   ],
 ];

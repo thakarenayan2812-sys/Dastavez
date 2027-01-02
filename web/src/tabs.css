@@ -1,6 +1,6 @@
 /* The tabs of the website, the same on every screen. */
 .top-bar {
-  gap: 0.5rem 1rem;
+  gap: 0.5rem min(1rem, 2vw);
 }
 .top-logo {
   display: inline-flex;
@@ -219,27 +219,73 @@
 }
 /* small phones: name, languages, theme and menu fit in one row */
 @media (max-width: 480px) {
-  .tabbed .phone > header {
+  .phone > header {
     gap: 0.25rem;
     padding-inline: 0.6rem;
   }
 }
 @media (max-width: 420px) {
-  .tabbed .phone > header .langs button {
+  .phone > header .langs button {
     padding-inline: 0.3rem;
   }
-  .tabbed .phone > header .logo {
+  .phone > header .logo {
     gap: 0.3rem;
   }
 }
 @media (max-width: 374px) {
-  .tabbed .phone > header .langs {
+  .phone > header .langs {
     gap: 0;
   }
 }
 @media (max-width: 350px) {
-  .tabbed .phone > header .logo b {
+  .phone > header .logo b {
     display: none;
+  }
+}
+
+/* large text: the bar is measured in letters, not in pixels, so it also fits when the reader makes the text bigger.
+   The name and the small buttons stay in one row, the languages get a row of their own */
+.phone > header,
+.top-bar {
+  container-type: inline-size;
+}
+.phone > header {
+  flex-wrap: wrap;
+}
+.top-bar .btn {
+  min-width: 0;
+}
+@container (max-width: 20rem) {
+  .top-bar .logo b,
+  .top-bar .btn svg {
+    display: none;
+  }
+  .top-bar .btn {
+    max-width: 100%;
+    max-height: 48px;
+    padding: 0 0.6rem;
+  }
+  .top-bar .btn span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@container (max-width: 18.5rem) {
+  .phone > header > .prefs {
+    display: contents;
+  }
+  .phone > header .themer {
+    order: 1;
+    margin-left: auto;
+  }
+  .phone > header > .tabs-more {
+    order: 2;
+  }
+  .phone > header .langs {
+    order: 3;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
   }
 }
 
@@ -247,24 +293,24 @@
 .phone > header > .icon {
   color: #fff;
 }
-.tabbed .phone > header {
+.phone > header {
   position: relative;
 }
-.tabbed .phone > header > .steps {
+.phone > header > .steps {
   position: absolute;
   inset: auto 0 0;
   max-width: none;
   gap: 3px;
 }
-.tabbed .phone > header > .steps i {
+.phone > header > .steps i {
   height: 5px;
   border-radius: 0;
   background: #587f8a;
 }
-.tabbed .phone > header > .steps i.on {
+.phone > header > .steps i.on {
   background: var(--neon);
 }
-.tabbed .phone > header > .prefs {
+.phone > header > .prefs {
   margin-left: auto;
 }
 

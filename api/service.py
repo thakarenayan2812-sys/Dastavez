@@ -765,7 +765,11 @@ def ledger(d: dict) -> list[dict]:
                 if dist == ""
                 else t("inside the field", "शेताच्या आत")
                 if dist < 1
-                else t(f"{round(dist)} m from the field", f"शेतापासून {round(dist)} मीटर", f"खेत से {round(dist)} मीटर")
+                else t(
+                    f"{texts.far(dist)['en']} from the field",
+                    f"शेतापासून {texts.far(dist)['mr']}",
+                    f"खेत से {texts.far(dist)['hi']}",
+                )
             )
             src = t("Photo", "फोटो", "फ़ोटो")
             if e["origin"] == "official":

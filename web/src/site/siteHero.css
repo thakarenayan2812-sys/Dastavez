@@ -347,7 +347,7 @@
     --level: 50%;
   }
   .s-hero h1 {
-    font-size: clamp(2.5rem, min(12vw, 7.4svh), 6rem);
+    font-size: clamp(min(2.5rem, 13vw), min(12vw, 7.4svh), 6rem);
   }
   .s-hero-lead {
     margin-top: 0.9rem;
@@ -427,6 +427,20 @@
     left: auto;
     right: 2vw;
     width: 38vw;
+  }
+}
+/* large text needs the room: the words stand alone, without people in front of them */
+.s-hero-stage {
+  container-type: inline-size;
+}
+@container (max-width: 17rem) {
+  .s-h,
+  .s-hero-bank,
+  .s-hero-do .on-water {
+    display: none;
+  }
+  .s-hero-shade {
+    inset: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -189,6 +189,15 @@ def _people(yes, no, answered):
     return t("The witnesses were not sure.", "साक्षीदारांना नक्की माहीत नव्हते.")
 
 
+def far(m: float | None) -> dict:
+    """A distance as people say it: metres up to a kilometre, then kilometres."""
+    m = m or 0
+    if round(m) < 1000:
+        return t(f"{round(m)} m", f"{round(m)} मीटर", f"{round(m)} मीटर")
+    n = f"{m / 1000:.0f}" if m >= 9950 else f"{m / 1000:.1f}".removesuffix(".0")
+    return t(f"{n} km", f"{n} किमी", f"{n} किमी")
+
+
 def join(*p):
     return {k: " ".join(x[k] for x in p if x) for k in LANGS}
 
@@ -261,9 +270,9 @@ def reasons(c: dict, m: dict | None, meta: dict, name: dict) -> list[dict]:
             )
     else:
         s3 = t(
-            f"The photo was taken {round(d)} m from the marked field.",
-            f"फोटो दाखवलेल्या शेतापासून {round(d)} मीटरवर काढला आहे.",
-            f"फ़ोटो दिखाए गए खेत से {round(d)} मीटर दूर लिया गया है।",
+            f"The photo was taken {far(d)['en']} from the marked field.",
+            f"फोटो दाखवलेल्या शेतापासून {far(d)['mr']}वर काढला आहे.",
+            f"फ़ोटो दिखाए गए खेत से {far(d)['hi']} दूर लिया गया है।",
         )
     n, o, k = c["names_claimant"], c["names_other"], c["answered"]
     if o:
@@ -431,14 +440,14 @@ def check_text(code: str, **k) -> dict:
         ),
         "photo_no_location": t("The photo has no location.", "फोटोला स्थान नाही."),
         "official_away": t(
-            f"The official photo was taken {k.get('m')} m outside this field.",
-            f"अधिकृत फोटो या शेताच्या {k.get('m')} मीटर बाहेर काढला आहे.",
-            f"सरकारी फ़ोटो इस खेत से {k.get('m')} मीटर बाहर लिया गया है।",
+            f"The official photo was taken {far(k.get('m'))['en']} outside this field.",
+            f"अधिकृत फोटो या शेताच्या {far(k.get('m'))['mr']} बाहेर काढला आहे.",
+            f"सरकारी फ़ोटो इस खेत से {far(k.get('m'))['hi']} बाहर लिया गया है।",
         ),
         "photo_far": t(
-            f"The photo was taken {k.get('m')} m from the field.",
-            f"फोटो शेतापासून {k.get('m')} मीटरवर काढला आहे.",
-            f"फ़ोटो खेत से {k.get('m')} मीटर दूर लिया गया है।",
+            f"The photo was taken {far(k.get('m'))['en']} from the field.",
+            f"फोटो शेतापासून {far(k.get('m'))['mr']}वर काढला आहे.",
+            f"फ़ोटो खेत से {far(k.get('m'))['hi']} दूर लिया गया है।",
         ),
         "same_phone": t(
             "Two witnesses answered from one phone. It could be a shared family phone.",

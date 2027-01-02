@@ -192,7 +192,8 @@ main:focus {
 .skip {
   position: fixed;
   left: 8px;
-  top: -60px;
+  top: 0;
+  transform: translateY(-110%); /* its own height, also with large text */
   z-index: 90;
   background: var(--neon);
   color: var(--on-neon);
@@ -202,6 +203,7 @@ main:focus {
 }
 .skip:focus {
   top: 8px;
+  transform: none;
 }
 .row {
   display: flex;
@@ -2126,6 +2128,9 @@ dialog::backdrop {
 .open-page > main {
   margin: 0 auto;
 }
+.page.prose {
+  overflow-wrap: break-word;
+}
 .prose section {
   margin-top: 1.5rem;
   max-width: 68ch;
@@ -2150,7 +2155,12 @@ dialog::backdrop {
 }
 .verify {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: break-word;
   gap: 1.1rem;
+}
+.verify > h1 {
+  font-size: min(2rem, 11.5vw);
 }
 .verdict {
   display: flex;
@@ -2288,6 +2298,7 @@ dialog::backdrop {
 }
 .q {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* a long word in large text must not widen the page */
   gap: 0.95rem;
 }
 .q h1 {
@@ -2311,7 +2322,7 @@ dialog::backdrop {
 }
 .same2 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
   gap: 0.7rem;
   width: 100%;
 }
@@ -2838,6 +2849,10 @@ dialog::backdrop {
         rise linear both,
         arrive 0.7s;
       animation-timeline: view(), auto;
+      /* the shorthand above resets the range, and the card would stay half faded */
+      animation-range:
+        entry 0% entry 60%,
+        normal;
     }
   }
 }

@@ -179,3 +179,18 @@ def test_any_place_limits(tmp_path):
     ):
         with pytest.raises(places.PlaceError, match=e):
             places.run(b, d, "flood", tmp_path)
+
+
+def test_distances_read_like_speech():
+    from engine import texts
+
+    assert [texts.far(m)["en"] for m in (None, 12.4, 999.4, 999.6, 7367, 324721)] == [
+        "0 m",
+        "12 m",
+        "999 m",
+        "1 km",
+        "7.4 km",
+        "325 km",
+    ]
+    assert texts.far(7367)["mr"] == "7.4 किमी"
+    assert "7.4 km from the field" in texts.check_text("photo_far", m=7367)["en"]

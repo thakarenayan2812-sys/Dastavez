@@ -5,7 +5,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { boxOf, corners, imageOf, sceneOf } from './lib/geo.js';
 import { useLang } from './lib/lang.jsx';
-import { STATUS } from './ui.jsx';
+import { NoMap, STATUS } from './ui.jsx';
 
 setWorkerUrl(workerUrl);
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,7 +34,21 @@ const poly = (pts) => ({
     : [],
 });
 
-export default function VillageMap({
+let draws;
+const canDraw = () => (draws ??= !!document.createElement('canvas').getContext('webgl2'));
+
+/** Without WebGL2 only the map is missing. The list, the form and the route around it still work. */
+export default function VillageMap(props) {
+  if (canDraw()) return <DrawnMap {...props} />;
+  return (
+    <div className="map" role="region" aria-label={props.label}>
+      <NoMap />
+      {props.children}
+    </div>
+  );
+}
+
+function DrawnMap({
   scene = 'village',
   parcels,
   base = 'colour_2025-10-12.jpg',

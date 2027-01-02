@@ -93,7 +93,8 @@ export default function PhotoCheck({ file, parcel, ring }) {
     </p>
   );
 }
-const far = (m, l) =>
-  m < 1000
+/** The same words as far() in engine/texts.py. */
+export const far = (m, l) =>
+  Math.round(m) < 1000
     ? `${Math.round(m)} ${l === 'mr' ? 'मीटर' : l === 'hi' ? 'मीटर' : 'm'}`
-    : `${(m / 1000).toFixed(1)} ${l ? 'किमी' : 'km'}`;
+    : `${m >= 9950 ? Math.round(m / 1000) : (m / 1000).toFixed(1).replace('.0', '')} ${l ? 'किमी' : 'km'}`;

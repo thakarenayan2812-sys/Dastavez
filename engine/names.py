@@ -1,6 +1,7 @@
 """Does the name a witness wrote match the farmer's name? Spelling and script vary, so the match is forgiving.
 
-It never decides alone when it is not sure: a close name goes to the officer.
+It never decides alone when it is not sure: a close name goes to the officer. Only names that sound the same match,
+because one letter can be another person: Vijay and Vijaya, Sunil and Sunila.
 """
 
 import difflib
@@ -17,7 +18,7 @@ _CON = dict(
 _SIGN = dict(zip("ािीुूृेैोौॅॉ", "a i i u u ru e e o o e o".split()))
 _VOWEL = dict(zip("अआइईउऊऋएऐओऔऍऑ", "a a i i u u ru e e o o e o".split()))
 _TITLES = {"shri", "sri", "smt", "shrimati", "mr", "mrs", "ms", "kumari", "ku", "श्री", "श्रीमती", "सौ", "कु"}
-_ENDS = ("rao", "bai", "tai", "bhau", "dada", "kaka", "mama", "anna", "saheb", "ji", "appa")
+_ENDS = ("rao", "rav", "bai", "tai", "bhau", "dada", "kaka", "mama", "anna", "saheb", "ji", "appa")
 
 
 def _latin(w: str) -> str:
@@ -33,8 +34,9 @@ def _latin(w: str) -> str:
             out.append(_VOWEL[ch])
         elif ch in "ंँ":
             out.append("n")
-    s = "".join(out)
-    return s[:-1] if len(s) > 2 and s.endswith("a") and not w.endswith("ा") else s
+    s = re.sub(r"n(?=[bpm])", "m", "".join(out))  # कांबळे is Kamble
+    silent = s.endswith("a") and not w.endswith("ा") and not re.search("्[रयव]$", w)  # the a of राजेंद्र is spoken
+    return s[:-1] if len(s) > 2 and silent else s
 
 
 def sound(w: str) -> str:
@@ -74,6 +76,17 @@ def _like(a: str, b: str) -> float:
     return difflib.SequenceMatcher(None, a, b).ratio() - (0.12 if a[0] != b[0] else 0)
 
 
+def _indic(s: str) -> bool:
+    return bool(re.search(r"[\u0900-\u097f]", s or ""))
+
+
+def _same(a: str, b: str, across: bool) -> bool:
+    """Equal sounds. Across scripts the silent a inside a word does not count: गणपत is ganapat, Ganpat is not."""
+    if across:
+        a, b = (x[:1] + re.sub(r"a(?=.)", "", x[1:]) for x in (a, b))
+    return a == b
+
+
 def compare(written: str, farmer: dict) -> str:
     """named: the same name. near: could be, a person must look. other: a different name."""
     W, best = _words(written), "other"
@@ -83,10 +96,11 @@ def compare(written: str, farmer: dict) -> str:
         C = _words(n)
         if not C:
             continue
+        across = _indic(written) != _indic(n)
         first = max(_like(C[0], w) for w in W)
         last = max((_like(C[-1], w) for w in W), default=0) if len(C) > 1 else None
-        if first >= 0.84:
-            if last is None or last >= 0.84 or len(W) == 1:
+        if any(_same(C[0], w, across) for w in W):
+            if last is None or len(W) == 1 or any(_same(C[-1], w, across) for w in W):
                 return "named"
             best = "near"  # the same first name with another surname
         elif first >= 0.66 or (last or 0) >= 0.84:

@@ -1,0 +1,1 @@
+import{yt as e}from"./index-DcdqKc84.js";var t=()=>parseInt(getComputedStyle(document.documentElement).getPropertyValue(`--top`),10)||62;function n(t,n,r){let i=t.getBoundingClientRect(),a=i.height-innerHeight+r;scrollTo({top:scrollY+i.top-r+Math.max(0,a)*n,behavior:e()?`auto`:`smooth`})}export{n,t};

@@ -208,6 +208,27 @@ def test_written_names(wrote, want):
     assert names.compare(wrote, {"en": "Savita Pawar", "mr": "सविता पवार", "hi": "सविता पवार"}) == want
 
 
+@pytest.mark.parametrize(
+    "wrote,name,want",
+    [
+        ("Vijaya Patil", "Vijay Patil", "near"),  # one letter more can be another person
+        ("Sunil Kale", "Sunila Kale", "near"),
+        ("Nirmala Kale", "Nirmal Kale", "near"),
+        ("विजया पाटील", "Vijay Patil", "near"),
+        ("Test Samaru", "Test Samru", "near"),
+        ("Savita Pawra", "Savita Pawar", "near"),
+        ("Ganesh More", "Test Samru", "other"),
+        ("टेस्ट समरू", "Test Samru", "named"),  # the same name in the other script
+        ("गणपत कांबळे", "Ganpat Kamble", "named"),
+        ("राजेंद्र देशमुख", "Rajendra Deshmukh", "named"),
+        ("Lakshman Jadhav", "Laxman Jadhav", "named"),
+        ("Sangeeta Pavar", "Sangita Pawar", "named"),
+    ],
+)
+def test_only_the_same_sound_matches(wrote, name, want):
+    assert names.compare(wrote, {"en": name}) == want
+
+
 def test_witness_page_never_says_who_claimed(officer):
     f = new_farmer("0000000802")
     c = ok(send(f, "SAMPLE1", 37, event=1)).json()["id"]
